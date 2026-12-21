@@ -29,3 +29,4 @@
   Gözlük 7 örnekte kararsız etki verdi; model düşünse de drone'lu örneklerin 27/30'una "NO" diyor.
 - LoRA betiğinde GPU hatası bulundu ve düzeltildi (etiket tensörü cihazı); LoRA yeniden koşuluyor.
 - Ana mekanizma deneyleri için ikinci defter (`notebooks/03_mekanizma.ipynb`) Kaggle'da çalışıyor.
+- LoRA Kaggle'da (torchao uyumsuzluğu giderildikten sonra) koşuldu. Düşünme açıkken LoRA 8–14: drone'lu 23/30 doğru (düzenlemesiz 3/30), drone'suz 28/30; düşünce okunabilir kaldı.

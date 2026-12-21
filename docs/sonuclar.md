@@ -215,5 +215,28 @@ Test bölmesi, 30 drone'lu + 30 drone'suz, 128 token düşünme sonrası zorlana
 Düşünmeden (B=0) okunan aynı model (178 kırpma): TPR 0.05, TNR 1.00, AUROC 0.952, en iyi eşikte denge 0.927.
 Model drone'lu ve drone'suzu iç temsilde ayırıyor (AUROC yüksek) ama düşünse de düşünmese de neredeyse hep "NO" diyor.
 
-LoRA adaptörleriyle aynı test ilk koşuda çalışmadı: `11_lora_hedefli.py` GPU'da etiket tensörünü CPU'da oluşturuyordu.
-Düzeltildi, yeniden koşuluyor.
+## 2026-12-21 · Düşünme açıkken LoRA, tam test (Kaggle T4, fp16)
+
+LoRA'lar GPU'da yeniden eğitildi (aynı ayar: rank 8, 300 adım, 7 matris × 7 katman, tohum 0; ~1 dk eğitim).
+Düşünmeden (B=0) test sonuçları 14 Aralık CPU koşusunu tekrarladı:
+
+| Koşul (test, 178, B=0) | AUROC | Denge (eşik 0) | TPR | TNR | Dil kaybı |
+|---|---|---|---|---|---|
+| düzenlemesiz | 0.952 | 0.527 | 0.05 | 1.00 | 2.84 |
+| LoRA 17–23 | 0.963 | 0.774 | 0.56 | 0.99 | 2.85 |
+| LoRA 8–14 | 0.983 | **0.934** | 0.87 | 1.00 | 2.84 |
+
+Asıl soru: model önce 128 token **düşündükten sonra** karar bozuluyor mu? (test, 30 drone'lu + 30 drone'suz, aynı kırpmalar)
+
+| Koşul | Drone'lu doğru | Drone'suz doğru | Denge | Ort. Δ drone'lu | Ort. Δ drone'suz | Ort. düşünce |
+|---|---|---|---|---|---|---|
+| düzenlemesiz | 3/30 | 29/30 | 0.53 | −9.26 | −19.92 | 121 |
+| LoRA 17–23 | 9/30 | 29/30 | 0.63 | −6.79 | −17.47 | 106 |
+| LoRA 8–14 | **23/30** | 28/30 | **0.85** | +1.62 | −16.89 | 108 |
+
+- LoRA 8–14'ün kazancı düşünce boyunca korunuyor: drone'lu doğru 3/30 → 23/30, drone'suzda kayıp yalnız 1 örnek.
+- Düşünce metni okunabilir kalıyor ve dil kaybı değişmiyor (2.84); 17–23 MLP kırpmasında olduğu gibi düşünce bozulmuyor.
+- Düşünce biraz kısalıyor (121 → 108 token).
+- Karar katmanlarına (17–23) yapılan aynı bütçeli LoRA çok daha zayıf: karar orada "okunuyor" ama hata daha erken,
+  görsel bilginin dile aktarıldığı orta katmanlarda (8–14) oluşuyor olabilir. Bu, yamalama deneyiyle sınanacak.
+- Ham veri: `veri/gpu_lora_*`, `veri/think_lora_*`. Tek tohum; tohum tekrarı yapılmadı.
