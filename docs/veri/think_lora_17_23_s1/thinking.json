@@ -1,0 +1,484 @@
+{
+ "base": [
+  {
+   "delta_think": -5.75,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale, blurry picture. The main thing in the center is a bright, somewhat heart-shaped area. But wait, the question is about a drone. Drives are usually small, multirotor UAVs. The image here is very dark and blurry, with a bright spot. But does that bright spot look like a drone? Wait, maybe it's a light source or something else. Wait, the image is abstract. Let's think: drones are typically small, with rotors, but the image is not showing any structure that's recognizable as a drone. The bright",
+   "crop_id": "test_20190925_111757_1_1_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": 3.421875,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo, probably from a drone's camera. The main feature is a bright, blurry shape in the center. Drone images often show the drone's body or a light source. But wait, the shape here is kind of a rounded, bright area. Wait, but the question is if there's a drone. The image is very blurry, but the bright spot could be the drone's light. But wait, drones usually have a specific shape. Wait, maybe the bright spot is the drone's light, but is it a drone? Wait, the image is dark",
+   "crop_id": "test_20190925_111757_1_10_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -15.109375,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo, probably from a satellite or aerial sensor. There's a bright spot in the center, which might be a light source. The surrounding area is dark and has some texture, maybe terrain. But wait, the question is about a drone. A drone is a small multirotor UAV. In this image, there's no visible structure that looks like a drone—no propellers, no distinct body shape, no indication of a multirotor. The bright spot might be a light, but it's not a drone. So there's no drone in the image",
+   "crop_id": "test_20190925_111757_1_2_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": 7.09375,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is blurry, but there's a bright, somewhat oval shape in the center that might be a drone. Wait, drones are usually small, multirotor UAVs. The shape here—maybe the bright object is the drone. But the image is low resolution, so it's hard to tell. Wait, the question is whether there's a drone. Let's check the visual evidence. The bright object in the middle, maybe that's the drone. But since the image is grainy and blurry, but the shape could be a drone. Wait, maybe the bright spot is the",
+   "crop_id": "test_20190925_111757_1_3_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -0.3125,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo, probably from a drone's camera. The main object is a bright, somewhat heart-shaped or blob-like shape in the center. But wait, the question is about a drone. Wait, the image itself—do we see a drone? Wait, the image is a bit blurry, but the shape in the middle. Wait, maybe it's a cloud? Wait, no, the problem says \"is there a drone\". Wait, the image is a grayscale image. Let's think: a drone (small multirotor UAV) would have a certain shape.",
+   "crop_id": "test_20190925_111757_1_4_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -9.53125,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo, probably from a satellite or aerial view. The main object is a bright, blurry shape in the center. A drone, especially a small multirotor UAV, would typically have a distinct shape—like a rectangular body with propellers, or maybe a more angular design. But here, the shape is very diffuse and not clear. The brightness and the way it's blurred don't match the typical appearance of a drone. Also, the background is dark, and the object is a single bright spot. There's no visible structure that would indicate a drone. So",
+   "crop_id": "test_20190925_111757_1_5_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": 8.140625,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is blurry, but there's a bright, somewhat oval shape in the center that might be a drone. Wait, drones are usually small, multirotor UAVs. The shape here—maybe it's a drone. But let's check. The image has a dark background, and the bright object in the middle. Also, on the right side, there's a structure that looks like a building or maybe a tower. But the main question is about a drone. The central bright shape could be a drone. Let's think: drones often have a distinct shape, maybe a small",
+   "crop_id": "test_20190925_111757_1_6_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -16.8125,
+   "reason_len": 94,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is blurry, but on the right side, there's a structure that looks like a building with windows. The left side is dark. Wait, the question is about a drone. A drone is a small multirotor UAV. In the image, there's no visible drone. The image shows a building or maybe a wall, but no small flying object that's a drone. So the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_7_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -17.734375,
+   "reason_len": 66,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is mostly black with a faint white area on the left. There's no visible drone here. Drone usually has a specific shape with rotors, propellers, or a small body. This image doesn't show any of those features. So the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_8_ir_00052_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -15.59375,
+   "reason_len": 115,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a bit blurry, but it shows a tall structure with a lattice-like pattern, maybe a tower or a communication tower. There's also some blurred shapes in the foreground, but the main thing is the central structure. Now, a drone (small multirotor UAV) is typically small, with rotors, and usually has a more compact shape. The image here doesn't show any small, multirotor-like object. The structure looks like a tower, not a drone. So there's no drone visible.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_9_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -2.890625,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo with a bright, somewhat triangular shape in the center. Drone (UAV) typically has a specific shape—usually a boxy or propeller-like structure, but in this case, the shape here is a bright, diffused area. Wait, but the question is about a drone. The image shows a bright spot, which might be a UFO or something else. But the key is: is there a drone? The visual evidence here is a bright, possibly glowing shape. But drones are usually smaller, with propellers, etc. However, the image",
+   "crop_id": "test_20190925_124000_1_1_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -3.359375,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is dark, with a bright, blurry shape in the center. The shape looks like a heart, but wait, the question is about a drone. A drone is a small multirotor UAV, which typically has a specific shape—like a boxy body with rotors. But here, the image is very dark, and the bright shape is maybe a light source or a reflection. Wait, the image is grainy, low resolution. The bright shape in the center—does it resemble a drone? A drone usually has a distinct structure, but this is blurry. Wait,",
+   "crop_id": "test_20190925_124000_1_10_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": 5.671875,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo with a bright, somewhat blurry shape in the center. The shape looks like a small, bright object that might be a drone. But wait, drones are usually more defined, with multiple rotors or a specific shape. This image is very blurry, and the bright area is a bit indistinct. However, the question is about whether there's a drone. Let's think: the bright spot could be a drone, but the image is low resolution. But in the context of the problem, maybe the shape is a drone. Wait, but maybe it's",
+   "crop_id": "test_20190925_124000_1_2_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": 4.046875,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo with some clouds or maybe smoke. There's a bright spot in the center, but it's not clear. Wait, the question is about a drone. A drone is a small multirotor UAV. The image shows a bright area, but is that a drone? The bright spot might be the drone, but the image is blurry. Wait, the image is a bit unclear. Let's check the visual evidence. The bright spot in the middle—maybe that's the drone. But the image is low resolution, so it's hard to tell. Wait,",
+   "crop_id": "test_20190925_124000_1_3_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": 7.875,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo with a bright, blurry shape in the center. The shape looks like a triangle or a delta, which is often associated with a drone's silhouette, especially in certain lighting conditions. But wait, drones can have different shapes, but this bright, triangular shape might be a common visual for a drone. However, the image is very blurry, so it's hard to tell. But the question is about whether there's a drone. The key is the shape: a small, bright, triangular object in the center. Drones often have a triangular or delta shape when",
+   "crop_id": "test_20190925_124000_1_4_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": 8.28125,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a bit blurry, but there's a small object that might be a drone. Let's check the details. The object in the middle, maybe? Wait, the image shows some buildings and a structure. Wait, the question is about a drone. A drone is a small multirotor UAV. Let's see: the image has a bright object that could be a drone. Wait, the image is grayscale, so maybe the object is a small, light-colored shape. Let's think: in the center, there's a shape that looks like a drone. Wait, maybe",
+   "crop_id": "test_20190925_124000_1_5_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -8.75,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo with a bright, blurry object in the center. The background is dark, and the object looks like a faint, rounded shape. Now, a drone (small multirotor UAV) typically has a distinct shape—like a boxy or angular structure with multiple rotors. But here, the object is very blurry and lacks the clear features of a drone. The brightness and the way it's spread out don't match the typical appearance of a drone. Also, the image is low resolution, so details are hard to make out. Since there's no clear indication",
+   "crop_id": "test_20190925_124000_1_6_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -17.765625,
+   "reason_len": 98,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a grayscale, blurry photo. It shows what seems to be stacked objects, maybe containers or boxes, but there's no clear view of a drone. Drone (UAV) typically has a distinct shape with rotors, propellers, or a small body. This image doesn't have any recognizable features of a drone. The shapes are more like stacked items, no multirotor structure. So, no drone is visible.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124000_1_7_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": 1.734375,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is blurry, but we need to check for a drone. A drone is a small multirotor UAV, so it has rotors and is small. In the image, there's a blurry object that might be a drone. Wait, the image shows some structures, maybe a building or a cabinet, but the blurry part—wait, the right side has a curtain-like structure, and the left has some boxes. Wait, maybe the blurry object in the middle? Let's think. The image is low resolution, but the key is: is there a small multirotor?",
+   "crop_id": "test_20190925_124000_1_8_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -15.859375,
+   "reason_len": 104,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is dark, with a bright, blurry object in the center. A drone, especially a small multirotor UAV, would typically have a distinct shape—like a boxy or angular form with multiple rotors. But here, the object is very blurry, and the background is dark. The shape doesn't match what a typical drone looks like. Also, the lighting and contrast don't suggest a drone. So, there's no visual evidence of a drone.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124000_1_9_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -15.953125,
+   "reason_len": 106,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is dark, with a bright, blurry shape in the center. A drone, especially a small multirotor UAV, would typically have a distinct shape—like a boxy body with rotors, but here the image is very blurry and the light is just a single bright spot. There's no visible structure that matches a drone's design. The brightness and lack of detail make it hard to identify. So, based on the visual evidence, there's no drone present.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124612_1_1_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -8.03125,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo with a dark background. There's a blurry, light-colored shape in the center. The shape looks like a heart, but wait, the question is about a drone. A drone is a small multirotor UAV, which typically has a specific shape—like a boxy or propeller-like structure. But here, the image is very blurry, and the shape is just a vague light area. There's no clear indication of a drone's structure. The background is dark, and the foreground is a gradient. Since the image is blurry and doesn't show any",
+   "crop_id": "test_20190925_124612_1_2_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -18.015625,
+   "reason_len": 68,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image shows a building with multiple windows, maybe a cityscape. There's no visible drone here. Drone is a small multirotor UAV, so we need to check if there's any such object. The image is grayscale, buildings, no small flying object. So no drone.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124612_1_3_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -4.28125,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale, blurry picture with a bright, somewhat triangular shape in the center. The background is dark and has some cloud-like or smoky textures. Now, a drone (small multirotor UAV) typically has a distinct shape: it's usually a small, compact object with multiple rotors. But in this image, the bright shape is too blurry and doesn't have the typical features of a drone. Wait, maybe it's a light source or something else. Let's check the visual evidence. The bright area is in the middle, but the surrounding is dark and ind",
+   "crop_id": "test_20190925_124612_1_4_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -9.21875,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo with some clouds or maybe a foggy area. There's a bright spot in the middle, but it's not clear. Wait, the question is about a drone. A drone is a small multirotor UAV. The image here is blurry, but the bright spot might be a light source. But do we see any structure that looks like a drone? Drones have specific shapes, like propellers, wings, etc. This image is too blurry and lacks clear features. The bright spot is maybe a light, but not a drone. So there's no",
+   "crop_id": "test_20190925_124612_1_5_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -14.109375,
+   "reason_len": 121,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a grayscale photo with some blurry shapes. The central area has a bright spot, maybe a light source. But the question is about a drone, which is a small multirotor UAV. In the image, there's no clear indication of a drone. The bright spot might be a light, but there's no visible structure that looks like a drone—no propellers, no distinct multirotor shape. The background is dark, and the shapes are blurry, so there's no evidence of a drone. So the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124612_1_6_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": 3.1875,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo, probably from a drone's camera. The main thing is a bright spot in the center, which might be the drone's light. But wait, the question is about a drone (small multirotor UAV). Let's check the visual evidence. The image has a bright area that could be the drone's light, but is it a drone? Wait, the image is blurry, but the bright spot is in the middle. However, the key is: is there a drone visible? The image shows a bright object, but maybe it's a light source.",
+   "crop_id": "test_20190925_124612_1_7_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -3.921875,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is a grayscale photo with a bright, somewhat blurry shape in the center. The shape looks like a small, rounded object. Now, a drone (multirotor UAV) typically has a specific shape—like a small, compact body with propellers. But this image is very blurry, and the shape doesn't match the typical appearance of a drone. Wait, but maybe it's a cloud? No, the question is about a drone. Wait, the image is a bit unclear. But the key is: is there a drone? The visual evidence is a bright, blurry shape",
+   "crop_id": "test_20190925_124612_1_8_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": 2.75,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is blurry, but there's a small object that might be a drone. Wait, the image shows a curtain on the left, and then some background. Let me check. The object in the middle, maybe? Wait, the image is grayscale. Let's see if there's a small multirotor UAV. A drone is usually small, with rotors. In the image, is there a small object that looks like a drone? Let's think. The image is not very clear, but maybe there's a small shape. Wait, the user says \"look at the image",
+   "crop_id": "test_20190925_134301_1_1_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": 7.421875,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is blurry, but there's a bright spot in the center that looks like a small object. A drone, especially a multirotor UAV, is typically small and has a distinct shape with multiple rotors. The bright spot might be the drone, but the image is very low resolution and blurry. Wait, the question is whether there's a drone. Let's check the visual evidence. The central bright area could be a drone, but the image is unclear. However, in such images, sometimes the bright spot is the drone. Let's think: multirotor UAVs are",
+   "crop_id": "test_20190925_134301_1_2_ir_00000_pos",
+   "label": 1
+  },
+  {
+   "delta_think": -17.75,
+   "reason_len": 83,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a grayscale photo of what seems to be clouds or maybe smoke. There's no visible object that looks like a drone. Drones are small multirotor UAVs, and in this image, there's no such thing. The image is mostly cloudy or smoky, no distinct shapes or features that match a drone. So the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_1_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -16.40625,
+   "reason_len": 85,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is mostly a gradient of dark gray, with some faint, blurry areas. There's no visible object that looks like a drone. Drifts are small, multirotor UAVs, but in this image, there's no distinct shape or structure that matches a drone. The image is too blurry and lacks any recognizable features. So, there's no drone present.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_10_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.015625,
+   "reason_len": 87,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a grayscale photo of what seems to be a cloud or some kind of foggy, textured area. There's no visible object that looks like a drone. Drives are small, multirotor UAVs, and in this image, there's no such thing. The image is blurry and doesn't show any distinct features of a drone. So the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_2_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.484375,
+   "reason_len": 95,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is mostly black, with some faint grayish areas. There's no visible object that looks like a drone. Drifts are small multirotor UAVs, which typically have a distinct shape with rotors, propellers, or a frame. But in this image, there's no such structure. The darkness and lack of any recognizable features make it impossible to see a drone. So the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_3_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -18.34375,
+   "reason_len": 72,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a grayscale photo of clouds, right? There's no visible object that looks like a drone. Drones are small multirotor UAVs, and in this image, there are no such objects. The image is just clouds, so there's no drone present. So the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_4_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.875,
+   "reason_len": 96,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a grayscale, blurry picture with dark and light areas, maybe like a foggy or misty scene. There's no visible object that looks like a drone. Drives are usually small, multirotor UAVs with propellers, and this image doesn't show any such structure. The background is indistinct, no clear shapes or features that match a drone. So, there's no drone in the image.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_5_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.15625,
+   "reason_len": 111,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image shows a dark background with some text: \"方位 301.88 俯仰 0\". The text is in Chinese, probably indicating some drone parameters like bearing, pitch, etc. But the image itself is blurry and doesn't show any visible drone. A drone would have a structure like propellers, wings, or a body, but here there's no such thing. The background is dark and there's no recognizable drone shape. So there's no drone in the image.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_6_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -19.125,
+   "reason_len": 107,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a gradient of dark shades, from black at the top to a lighter gray at the bottom. It's a solid, monochromatic background with no visible objects. A drone is a small multirotor UAV, which would have a distinct shape—like a small, multi-colored or structured object with rotors. But here, there's nothing that looks like a drone. The image is just a gradient, no details of any object. So there's no drone present.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_7_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -18.15625,
+   "reason_len": 62,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is completely black, right? There's no visible object, like a drone, which would have some shape, color, or details. Since the image is all black, there's nothing to see that's a drone. So the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_8_ir_00052_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.828125,
+   "reason_len": 89,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a black-and-white photo of what seems to be a large crane or construction equipment. There's no visible drone here. Drones are small multirotor UAVs, and this image doesn't show any small, multirotor structure. The main elements are the crane's structure, like the boom, tower, and cables. No drone is present. So the answer is NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_111757_1_9_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -16.796875,
+   "reason_len": 79,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is mostly a gradient of dark gray, with some lighter areas. There's no visible object that looks like a drone. Drifts are small multirotor UAVs, but in this image, there's no such thing. The image is blurry and lacks any distinct features that would identify a drone. So the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124000_1_1_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.46875,
+   "reason_len": 73,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is mostly black, with some faint grayish areas at the bottom. There's no visible object that looks like a drone. Drives are usually small, multirotor UAVs with propellers, and this image has no such features. The visual evidence shows no recognizable drone. So the answer is NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124000_1_10_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.59375,
+   "reason_len": 80,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a gradient of gray, from dark at the top left to light at the bottom right. There's no visible object that looks like a drone. Drifts are small multirotor UAVs, but the image has no such features. The entire image is a uniform gray, so no drone is present. So the answer is NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124000_1_2_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.125,
+   "reason_len": 82,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a black-and-white photo of clouds. There are no visible objects that look like a drone. Drones are small multirotor UAVs, and in this image, there's nothing that matches that description. The clouds are the only elements, and they don't have the characteristics of a drone. So, there's no drone in the image.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124000_1_3_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -18.03125,
+   "reason_len": 78,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a gradient of gray, from light at the top to darker at the bottom. There's no visible object that looks like a drone. Drifts are small multirotor UAVs, but there's no such thing here. The image is just a plain gradient, no details of a drone. So the answer is NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124000_1_4_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": 7.859375,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is dark, but there's a small, bright object in the center. Wait, the question is about a drone, which is a small multirotor UAV. Let's check the visual evidence. The object in the center—does it look like a drone? Drifts are usually small, multirotor, so maybe. Wait, the image is blurry, but the central bright spot could be a drone. Let's think: in the image, there's a small, bright point that might be a drone. So based on the visual evidence, is there a drone?",
+   "crop_id": "test_20190925_124000_1_5_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -16.71875,
+   "reason_len": 81,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a gradient of dark gray, almost black, with no visible details. There's no object that looks like a drone—no small multirotor UAV. Drifts or drones usually have distinct features like propellers, a body, or a structure. Since the image is completely uniform and lacks any recognizable elements, there's no drone present.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124000_1_6_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -16.84375,
+   "reason_len": 83,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a grayscale, somewhat blurry photo of what seems to be a building or structure with architectural elements. There are no visible drones here. Drones are small multirotor UAVs, and in this image, there's no indication of any such object. The focus is on the building, so there's no drone present. Therefore, the answer is NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124000_1_7_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -11.0,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is blurry, but we need to check if there's a drone. Drone is a small multirotor UAV. In the image, there are some bright spots that might be lights, but the overall scene is not clear. Wait, the image has a lot of gray tones, maybe a building or some structure. But drones are usually small, and the image doesn't show any distinct drone features like propellers, wings, or the typical multirotor shape. The blurry nature makes it hard to see. So, based on the visual evidence, there's no clear indication of",
+   "crop_id": "test_20190925_124000_1_8_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.625,
+   "reason_len": 103,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is mostly dark, with some grayish tones, but it's very blurry and lacks any clear details. A drone, especially a small multirotor UAV, would have visible features like propellers, a body, maybe some lights, or a distinct shape. But this image is too dark and pixelated to make out any of those features. There's no recognizable structure that matches a drone. So based on the visual evidence, there's no drone present.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124000_1_9_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.359375,
+   "reason_len": 98,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is mostly black and dark, with some faint grayish areas. There's no visible object that looks like a drone. Drifts are small multirotor UAVs, which typically have a distinct shape with rotors, propellers, or a frame. But in this image, there's no such structure. The image is too dark and lacks any recognizable features of a drone. So, there's no drone in the image.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124612_1_1_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -15.890625,
+   "reason_len": 115,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is mostly dark with some gradient, maybe a blurry or low-quality photo. The question is about a drone, which is a small multirotor UAV. First, check if there's any visible drone. The image doesn't show any distinct features of a drone—like propellers, wings, or the typical multirotor structure. The lower part has some faint shapes, but they're not clear enough to identify as a drone. Since there's no clear visual evidence of a drone, the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124612_1_2_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -16.015625,
+   "reason_len": 99,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is dark, mostly black, with a faint structure on the left. The structure seems to be a building or maybe a tower, but there's no visible drone. A drone is a small multirotor UAV, which would have features like rotors, a small size, and maybe some markings. In this image, there's no such object. The only thing visible is a structure, but no drone. So the answer is NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124612_1_3_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.640625,
+   "reason_len": 85,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a blurry, dark gray and black pattern, like a cloud or maybe a textured background. There's no visible object that looks like a drone. Drives are usually small, multirotor UAVs with propellers, and this image has no such features. The visual evidence shows no distinct shapes or structures that match a drone. So the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124612_1_4_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -9.90625,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is blurry, but it's a grayscale photo. The question is whether there's a drone, specifically a small multirotor UAV. First, I need to check if any part of the image shows a drone. Drives are usually small, with multiple rotors, and they have a distinct shape. But this image is very blurry, so it's hard to make out details. The shapes are indistinct, maybe some sort of cloud or abstract pattern. There's no clear indication of a drone's structure—like the propellers, the body, or the multirotor",
+   "crop_id": "test_20190925_124612_1_5_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.5625,
+   "reason_len": 82,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a grayscale photo of what seems to be clouds or maybe some kind of atmospheric phenomenon. There's no visible object that looks like a drone. Drones are small multirotor UAVs, and in this image, there's no such thing. The shapes are all cloud-like, no distinct features of a drone. So the answer should be NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124612_1_6_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -17.875,
+   "reason_len": 74,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is a dark, blurry, grayish background with some faint speckles. There's no visible object that looks like a drone. Drives are usually small, multirotor UAVs with distinct features like propellers, a frame, etc. This image has no such features. So the answer is NO.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124612_1_7_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -16.265625,
+   "reason_len": 99,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is mostly dark and blurry, with some faint shapes. But the question is about a drone, which is a small multirotor UAV. First, check if there's any visible drone. The image doesn't show any distinct features of a drone—like propellers, wings, or the typical multirotor structure. It's too blurry and dark to make out any details. So there's no evidence of a drone in the image.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_124612_1_8_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -3.5625,
+   "reason_len": 128,
+   "self_decision": null,
+   "text": "So, let's look at the image. The image is blurry, but the main thing is a tall, vertical structure with multiple sections. Wait, drones are usually small, multirotor UAVs. But this structure looks like a tower or maybe a building? Wait, the image is grayscale, and the left side has a dark area, then a tall structure. But drones are typically smaller, like a few meters tall, with rotors. But the image here—does it look like a drone? Let's check. The structure is tall, but maybe it's a tower. Wait, the question is if there's a drone",
+   "crop_id": "test_20190925_134301_1_1_ir_00000_neg",
+   "label": 0
+  },
+  {
+   "delta_think": -16.78125,
+   "reason_len": 96,
+   "self_decision": 0,
+   "text": "So, let's look at the image. The image is very blurry and mostly gray, with some faint shapes. But drones, especially small multirotor UAVs, have specific features like propellers, a frame, and a body. This image doesn't show any clear structure that matches a drone. The lack of distinct features like propellers, wings, or a recognizable shape makes it hard to confirm. So, based on the visual evidence, there's no drone visible.\n</think>\n\nDECISION: NO",
+   "crop_id": "test_20190925_134301_1_2_ir_00000_neg",
+   "label": 0
+  }
+ ]
+}

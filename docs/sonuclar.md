@@ -239,4 +239,25 @@ Asıl soru: model önce 128 token **düşündükten sonra** karar bozuluyor mu? 
 - Düşünce biraz kısalıyor (121 → 108 token).
 - Karar katmanlarına (17–23) yapılan aynı bütçeli LoRA çok daha zayıf: karar orada "okunuyor" ama hata daha erken,
   görsel bilginin dile aktarıldığı orta katmanlarda (8–14) oluşuyor olabilir. Bu, yamalama deneyiyle sınanacak.
-- Ham veri: `veri/gpu_lora_*`, `veri/think_lora_*`. Tek tohum; tohum tekrarı yapılmadı.
+- Ham veri: `veri/gpu_lora_*`, `veri/think_lora_*`.
+
+### Tohum tekrarı (tohum 0, 1, 2; diğer her şey aynı)
+
+| Katmanlar | Tohum | B=0 AUROC | B=0 denge | B=0 TPR / TNR | Düşünce sonrası drone'lu | Düşünce sonrası drone'suz | Dil kaybı |
+|---|---|---|---|---|---|---|---|
+| 8–14 | 0 | 0.983 | 0.934 | 0.87 / 1.00 | 23/30 | 28/30 | 2.840 |
+| 8–14 | 1 | 0.983 | 0.928 | 0.88 / 0.98 | 26/30 | 28/30 | 2.839 |
+| 8–14 | 2 | 0.981 | 0.933 | 0.90 / 0.97 | 26/30 | 28/30 | 2.844 |
+| 17–23 | 0 | 0.963 | 0.774 | 0.56 / 0.99 | 9/30 | 29/30 | 2.846 |
+| 17–23 | 1 | 0.969 | 0.905 | 0.87 / 0.94 | 11/30 | 29/30 | 2.846 |
+| 17–23 | 2 | 0.966 | 0.916 | 0.89 / 0.94 | 14/30 | 28/30 | 2.846 |
+| düzenlemesiz | – | 0.952 | 0.527 | 0.05 / 1.00 | 3/30 | 29/30 | 2.840 |
+
+Üç tohumun ortalaması, düşünce sonrası drone'lu doğru: **8–14: 25.0/30**, **17–23: 11.3/30**, düzenlemesiz 3/30.
+
+- 8–14 sonucu tohumdan bağımsız: düşünmeden de düşünerek de kararlı.
+- 17–23 düşünmeden okunduğunda tohuma göre iyi de olabiliyor (denge 0.77–0.92), ama **düşünce eklendiğinde kazancın çoğu kayboluyor** (9–14/30).
+  Yani karar katmanlarındaki düzeltme düşünce sırasında üretilen metin tarafından "eziliyor"; orta katmanlardaki
+  düzeltme ise düşünceyi de etkileyip karara kadar taşınıyor.
+- Bu, projenin ana sorusuna doğrudan bir cevap: düşünen modelde müdahalenin yeri önemli; düşünceden önce, görsel
+  bilginin dil temsiline geçtiği katmanlara yapılmalı.
