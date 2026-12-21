@@ -20,3 +20,8 @@
 - Yeni transformers sürümü için düzeltme yapıldı, model ilk kez çalıştı.
 - İlk deneme (4 termal görüntü) sonuçları `sonuclar.md`'ye yazıldı.
 - WeightWatcher 28 dil katmanında çalıştı; 17–23. katmanlar yüksek α veriyor.
+
+## 2026-12-21
+- Düşünme düzeyinde iki deney için Kaggle defteri hazırlandı (`notebooks/02_mudahale.ipynb`):
+  gözlük (düşünürken görüntüye dikkat ×2, ×4; 17–23. katlar) ve düşünme açıkken LoRA'nın tam testi (8–14, 17–23).
+- Sırada: Kaggle'da koşturmak, sonuçları `sonuclar.md`'ye yazmak.
