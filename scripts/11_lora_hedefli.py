@@ -157,7 +157,7 @@ model.train()
 for step in range(1, args.steps + 1):
     r = random.choice(pos if step % 2 else neg)  # dengeli: sırayla drone'lu / drone'suz
     two = yes_no_logits(r)
-    loss = torch.nn.functional.cross_entropy(two.unsqueeze(0), torch.tensor([int(r["label"])]))
+    loss = torch.nn.functional.cross_entropy(two.unsqueeze(0), torch.tensor([int(r["label"])], device=two.device))
     opt.zero_grad()
     loss.backward()
     opt.step()

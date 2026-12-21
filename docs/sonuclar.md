@@ -186,3 +186,34 @@ sonuçlar JSON'a yazılmadı, yalnız günlükte (log) var.
   Düşünme metninde açıkça "YES" yazılan kırpma 2/8; diğerlerinde karar zorlanmış adımda YES tarafında.
 - Az örnek ve tek koşu: ön sonuç. Tam test (bütün test kümesi, 17–23 ile birlikte) sırada.
 
+
+## 2026-12-21 · Gözlük: düşünürken görüntüye dikkati güçlendirme (`09_dusunce_mudahale.py`)
+
+Kaggle T4, val bölmesi, 4 drone'lu + 3 drone'suz kırpma (aynı karelerden), en çok 256 düşünce tokenı.
+Müdahale yalnız düşünce üretilirken, 17–23. katmanlarda görüntü tokenlarının dikkat skoruna log(α) eklenerek yapıldı;
+karar düşünce bittikten sonra müdahalesiz okundu. Ham veri: `veri/gozluk/mudahale_results.json`.
+
+| Koşul | Drone'lu doğru | Drone'suz doğru | Ort. Δ (drone'lu) | Ort. Δ (drone'suz) | Görüntüye dikkat (ort. / son 32) | Ort. uzunluk | Biten düşünce |
+|---|---|---|---|---|---|---|---|
+| base | 0/4 | 3/3 | −11.54 | −22.24 | 0.046 / 0.020 | 141 | 5/7 |
+| α=2 | 1/4 | 3/3 | −10.48 | −22.33 | 0.045 / 0.021 | 141 | 5/7 |
+| α=4 | 0/4 | 3/3 | −9.57 | −21.86 | 0.045 / 0.020 | 145 | 5/7 |
+
+- Drone'lu örneklerde Δ ortalaması α ile birlikte YES yönüne kayıyor (−11.5 → −10.5 → −9.6), drone'suzlar değişmiyor.
+- Ancak bu kayma esas olarak tek bir örnekten geliyor (`…46_1_5`: base −18.3, α=2'de +0.95 → doğru); diğerlerinde etki küçük ya da ters.
+- Ölçülen dikkat payı neredeyse değişmedi; güçlendirme kalıcı bir "görüntüye bakma" alışkanlığına dönüşmüyor.
+- Sonuç: 7 örnekle etki kararsız; gözlük tek başına termal drone kararını düzeltmiyor. Daha büyük örneklem `06_intervene.py` ile koşuluyor.
+
+## 2026-12-21 · Düşünme açıkken düzenlemesiz model, tam test (`10_agirlik_duzenleme.py --think-n 30 --think-neg`)
+
+Test bölmesi, 30 drone'lu + 30 drone'suz, 128 token düşünme sonrası zorlanan karar. Ham veri: `veri/think_base/`.
+
+| | Drone'lu Δ>0 | Drone'suz Δ≤0 | Ort. Δ drone'lu | Ort. Δ drone'suz | Ort. düşünce |
+|---|---|---|---|---|---|
+| Düzenlemesiz | 3/30 | 29/30 | −9.26 | −19.92 | 121 token |
+
+Düşünmeden (B=0) okunan aynı model (178 kırpma): TPR 0.05, TNR 1.00, AUROC 0.952, en iyi eşikte denge 0.927.
+Model drone'lu ve drone'suzu iç temsilde ayırıyor (AUROC yüksek) ama düşünse de düşünmese de neredeyse hep "NO" diyor.
+
+LoRA adaptörleriyle aynı test ilk koşuda çalışmadı: `11_lora_hedefli.py` GPU'da etiket tensörünü CPU'da oluşturuyordu.
+Düzeltildi, yeniden koşuluyor.

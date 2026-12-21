@@ -25,3 +25,7 @@
 - Düşünme düzeyinde iki deney için Kaggle defteri hazırlandı (`notebooks/02_mudahale.ipynb`):
   gözlük (düşünürken görüntüye dikkat ×2, ×4; 17–23. katlar) ve düşünme açıkken LoRA'nın tam testi (8–14, 17–23).
 - Sırada: Kaggle'da koşturmak, sonuçları `sonuclar.md`'ye yazmak.
+- Kaggle'da gözlük deneyi ve düşünme açıkken düzenlemesiz model testi koşuldu, sonuçlar `sonuclar.md`'de.
+  Gözlük 7 örnekte kararsız etki verdi; model düşünse de drone'lu örneklerin 27/30'una "NO" diyor.
+- LoRA betiğinde GPU hatası bulundu ve düzeltildi (etiket tensörü cihazı); LoRA yeniden koşuluyor.
+- Ana mekanizma deneyleri için ikinci defter (`notebooks/03_mekanizma.ipynb`) Kaggle'da çalışıyor.
