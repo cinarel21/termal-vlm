@@ -3,7 +3,7 @@
 Aşama A (kalibrasyon, TRAIN): müdahale yönlerini hesapla
   * durma yönü: muhakeme sonundaki gizli durum - muhakeme ortasındaki gizli durum
   * termal->RGB yönü: aynı karelerin RGB ve IR görüntü-token ortalamaları farkı (--rgb-manifest)
-Aşama B (değerlendirme, VAL): her örnekte koşulları karşılaştır
+Aşama B (değerlendirme, VAL; son koşuda --split test): her örnekte koşulları karşılaştır
   * base, halt(alpha), boost(alpha), t2r(alpha), rand(alpha; t2r için rastgele yön kontrolü)
   Ölçütler: doğruluk, muhakeme uzunluğu (token), süre, karar verememe oranı.
 
@@ -34,12 +34,13 @@ ap.add_argument("--layer", type=int, default=-1, help="müdahale katmanı; -1 = 
 ap.add_argument("--boost-layers", default="", help="virgüllü; boş = orta üçte bir")
 ap.add_argument("--calib", type=int, default=60)
 ap.add_argument("--limit", type=int, default=60)
+ap.add_argument("--split", default="val", choices=["val", "test"], help="test yalnız sabitlenmiş ayarla, bir kez")
 ap.add_argument("--max-new", type=int, default=512)
 ap.add_argument("--halt", default="0.05,0.1")
 ap.add_argument("--boost", default="1.5,2.0")
 ap.add_argument("--t2r", default="", help="eksi değer için --t2r=-0.2 biçiminde yazın")
 ap.add_argument("--rand", default="", help="rastgele yön kontrolü: t2r ile aynı yer ve büyüklük")
-ap.add_argument("--rand-seeds", type=int, default=2)
+ap.add_argument("--rand-seeds", default="0,1", help="virgüllü tohumlar")
 ap.add_argument("--out", required=True)
 args = ap.parse_args()
 
@@ -108,16 +109,16 @@ else:
     np.savez(dir_path, **D)
 
 # Kontrol: herhangi bir yönde aynı büyüklükte itme de aynı etkiyi veriyor mu?
-rand_names = [f"rand{s}" for s in range(args.rand_seeds)] if rands else []
-for s, name in enumerate(rand_names):
-    D[name] = S.random_direction(len(D["halt"]), seed=s)
+rand_names = [f"rand{int(s)}" for s in args.rand_seeds.split(",")] if rands else []
+for name in rand_names:
+    D[name] = S.random_direction(len(D["halt"]), seed=int(name[4:]))
 
 # ------------------------------------------------------------------ B) değerlendirme
 conds = [("base", None, 0.0)] + [("halt", "halt", a) for a in halts] + \
         [("boost", None, a) for a in boosts] + \
         ([("t2r", "t2r", a) for a in t2rs] if "t2r" in D else []) + \
         [(n, n, a) for n in rand_names for a in rands]
-eval_rows = [r for r in ir_rows if r["split"] == "val"][: args.limit]
+eval_rows = [r for r in ir_rows if r["split"] == args.split][: args.limit]
 stats = defaultdict(lambda: {"correct": 0, "nodec": 0, "tokens": [], "secs": [], "n": 0})
 
 for i, r in enumerate(eval_rows):

@@ -43,3 +43,5 @@
 - Aynı gün: deney tamamlandı (127 val kırpması). Termal→RGB 0.2, 10. katmanda drone'lu doğruyu 39/67'den 51/67'ye çıkardı; gözlük erken katmanda da işe yaramadı.
 - Erken durdurma düzeltilmiş katman seçimiyle yeniden koşuldu, sonuç değişmedi (7 token, 0.95).
 - Sırada: rastgele yön, ters yön ve doz kontrolleri (`notebooks/05_t2r_kontrol.ipynb`); ayar sabitlenince test bölmesinde bir kez koşu.
+- Kontroller tamamlandı: ters yön 19/67, rastgele yönler 29 ve 41/67, geç katman 34/67 (müdahalesiz 39, termal→RGB 0.2 ile 51). Etki yöne ve katmana özgü.
+- Ayar sabitlendi (10. katman, 0.2) ve test planı koşudan önce `sonuclar.md`'ye yazıldı. Sırada: test bölmesinde tek koşu (`notebooks/06_test_t2r.ipynb`).

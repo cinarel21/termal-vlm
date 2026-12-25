@@ -359,3 +359,32 @@ Ham kararlar ve özet: `docs/veri/dogru_katman/`; hesap: `scripts/14_mudahale_ki
 - **Gözlük erken katmanda da işe yaramadı.** Yerin yanlış olması gözlüğün başarısızlığını açıklamıyor.
 - Müdahalesiz oran (0.58) yukarıdaki bütçe tablosundan (0.29) farklı: burada kırpmalar farklı ve karar zorla okunmuyor, modelin yazdığı karar sayılıyor.
 - Eksik kontroller `notebooks/05_t2r_kontrol.ipynb` içinde koşuluyor: rastgele yön, ters yön, geç katmanda 0.2, daha yüksek doz.
+
+### Kontroller: etki yöne ve katmana özgü
+
+Aynı 127 kırpma, aynı düzen (`docs/veri/t2r_kontrol/`). p: müdahalesize karşı, drone'lular.
+
+| Koşul (katman) | Drone'lu doğru | Düzelen / bozulan | p | Drone'suz doğru | Karar yazılmayan | Ort. token |
+|---|---|---|---|---|---|---|
+| müdahalesiz | 39/67 | – | – | 55/60 | 17 | 202 |
+| **termal→RGB 0.2 (10)**, önceki koşu | **51/67** | 16 / 4 | 0.012 | 54/60 | 13 | 195 |
+| termal→RGB 0.3 (10) | 46/67 | 16 / 9 | 0.23 | 57/60 | 10 | 175 |
+| termal→RGB 0.4 (10) | 22/67 | 8 / 25 | 0.005 | 54/60 | 33 | 228 |
+| ters yön −0.2 (10) | 19/67 | 2 / 22 | < 0.001 | 58/60 | 22 | 213 |
+| rastgele yön A, 0.2 (10) | 29/67 | 2 / 12 | 0.013 | 58/60 | 17 | 199 |
+| rastgele yön B, 0.2 (10) | 41/67 | 10 / 8 | 0.82 | 55/60 | 14 | 195 |
+| geç katman 0.2 (20) | 34/67 | 5 / 10 | 0.30 | 56/60 | 22 | 208 |
+
+- **Yön önemli:** ters yön drone bulmayı yarıya indiriyor, iki rastgele yön iyileştirmiyor. Termal→RGB 0.2, aynı kırpmalarda her iki rastgele yönden de iyi
+  (24'e 2 ve 14'e 4; p < 0.001 ve p = 0.031).
+- **Katman önemli:** aynı doz 20. katmanda işe yaramıyor (19'a 2, p < 0.001). Yamalamanın gösterdiği aralıkla uyumlu.
+- **Doz dar:** 0.2–0.3 iyi, 0.4 modeli bozuyor (karar yazamama 17'den 33'e).
+- Sınır: yalnız iki rastgele yön denendi ve 0.2 dozu yine bu val kırpmalarında seçildi. Bağımsız doğrulama test bölmesinde yapılacak.
+
+### Test planı (koşudan önce yazıldı, 25 Aralık)
+
+- **Ayar sabit:** termal→RGB, 10. katman, 0.2; yön yine 40 train karesinden. Test sonucuna bakılarak hiçbir ayar değiştirilmeyecek.
+- **Veri:** test'in 91 videosundan birer kare (91 drone'lu, 84 drone'suz termal kırpma). Termal→RGB test'te hiç koşulmadı, dozu ve katmanı val'de seçildi. Bölme bütünüyle el değmemiş değil: LoRA, ağırlık düzenleme ve düzenlemesiz model daha önce test kırpmalarında ölçüldü.
+- **Ana ölçüt:** drone'lularda doğru sayısı, müdahalesize karşı iki yönlü işaret testi, α = 0.05. Tek ana karşılaştırma. Çekim düzeyindeki test de verilecek.
+- **İkincil:** drone'suz doğruluk; yeni üç rastgele yönle karşılaştırma (tohum 2, 3, 4).
+- Sonuç ne çıkarsa çıksın buraya yazılacak. Defter: `notebooks/06_test_t2r.ipynb`.
