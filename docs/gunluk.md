@@ -45,3 +45,5 @@
 - Sırada: rastgele yön, ters yön ve doz kontrolleri (`notebooks/05_t2r_kontrol.ipynb`); ayar sabitlenince test bölmesinde bir kez koşu.
 - Kontroller tamamlandı: ters yön 19/67, rastgele yönler 29 ve 41/67, geç katman 34/67 (müdahalesiz 39, termal→RGB 0.2 ile 51). Etki yöne ve katmana özgü.
 - Ayar sabitlendi (10. katman, 0.2) ve test planı koşudan önce `sonuclar.md`'ye yazıldı. Sırada: test bölmesinde tek koşu (`notebooks/06_test_t2r.ipynb`).
+- Test koşusu tamamlandı: termal→RGB 50/91, müdahalesiz 40/91 (p = 0.087), ölçüt sağlanmadı. Bir rastgele yön 52/91 verdi, yani etki yöne özgü değil. Val'deki yorum geri çekildi.
+- Sırada: 16 rastgele yönle itmelere duyarlılık dağılımı (`notebooks/07_rastgele_dagilim.ipynb`).

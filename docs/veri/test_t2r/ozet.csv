@@ -1,0 +1,7 @@
+is,kosul,pos_dogru,pos_n,pos_duzelen,pos_bozulan,pos_p,pos_cekim_iyi,pos_cekim_kotu,pos_cekim_p,neg_dogru,neg_n,neg_duzelen,neg_bozulan,neg_p,neg_cekim_iyi,neg_cekim_kotu,neg_cekim_p,hepsi_dogru,hepsi_n,hepsi_duzelen,hepsi_bozulan,hepsi_p,hepsi_cekim_iyi,hepsi_cekim_kotu,hepsi_cekim_p,karar_yok,ort_token
+test_rand,base,40,91,0,0,1.0,0,0,1.0,80,84,0,0,1.0,0,0,1.0,120,175,0,0,1.0,0,0,1.0,23,204.6
+test_rand,rand2@0.2,23,91,3,20,0.0005,1,7,0.0703,84,84,4,0,0.125,3,0,0.25,107,175,7,20,0.0192,3,6,0.5078,12,161.2
+test_rand,rand3@0.2,52,91,21,9,0.0428,5,2,0.4531,76,84,2,6,0.2891,1,4,0.375,128,175,23,15,0.2559,5,5,1.0,34,243.0
+test_rand,rand4@0.2,24,91,6,22,0.0037,1,9,0.0215,83,84,4,1,0.375,2,0,0.5,107,175,10,23,0.0351,1,8,0.0391,35,241.7
+test_t2r,base,40,91,0,0,1.0,0,0,1.0,80,84,0,0,1.0,0,0,1.0,120,175,0,0,1.0,0,0,1.0,23,204.6
+test_t2r,t2r@0.2,50,91,19,9,0.0872,5,3,0.7266,77,84,2,5,0.4531,0,2,0.5,127,175,21,14,0.3105,5,4,1.0,25,195.8

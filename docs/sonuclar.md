@@ -360,7 +360,9 @@ Ham kararlar ve özet: `docs/veri/dogru_katman/`; hesap: `scripts/14_mudahale_ki
 - Müdahalesiz oran (0.58) yukarıdaki bütçe tablosundan (0.29) farklı: burada kırpmalar farklı ve karar zorla okunmuyor, modelin yazdığı karar sayılıyor.
 - Eksik kontroller `notebooks/05_t2r_kontrol.ipynb` içinde koşuluyor: rastgele yön, ters yön, geç katmanda 0.2, daha yüksek doz.
 
-### Kontroller: etki yöne ve katmana özgü
+### Kontroller (val)
+
+> **Güncelleme:** Buradaki "yön önemli" yorumu test koşusunda doğrulanmadı; aşağıdaki test sonucuna bakın.
 
 Aynı 127 kırpma, aynı düzen (`docs/veri/t2r_kontrol/`). p: müdahalesize karşı, drone'lular.
 
@@ -388,3 +390,22 @@ Aynı 127 kırpma, aynı düzen (`docs/veri/t2r_kontrol/`). p: müdahalesize kar
 - **Ana ölçüt:** drone'lularda doğru sayısı, müdahalesize karşı iki yönlü işaret testi, α = 0.05. Tek ana karşılaştırma. Çekim düzeyindeki test de verilecek.
 - **İkincil:** drone'suz doğruluk; yeni üç rastgele yönle karşılaştırma (tohum 2, 3, 4).
 - Sonuç ne çıkarsa çıksın buraya yazılacak. Defter: `notebooks/06_test_t2r.ipynb`.
+
+### Test sonucu: doğrulanmadı
+
+175 test kırpması, 91 video, yalnız 10 çekim. Ayar ve ölçüt yukarıdaki plandaki gibi, değişiklik yok. Ham veri: `docs/veri/test_t2r/`. p'ler müdahalesize karşı, drone'lular.
+
+| Koşul (10. katman) | Drone'lu doğru | Düzelen / bozulan | p | çekim p | Drone'suz doğru | Karar yazılmayan |
+|---|---|---|---|---|---|---|
+| müdahalesiz | 40/91 | – | – | – | 80/84 | 23 |
+| **termal→RGB 0.2** (ana karşılaştırma) | **50/91** | 19 / 9 | **0.087** | 0.73 | 77/84 | 25 |
+| rastgele yön C (tohum 2) | 23/91 | 3 / 20 | < 0.001 | 0.07 | 84/84 | 12 |
+| rastgele yön D (tohum 3) | 52/91 | 21 / 9 | 0.043 | 0.45 | 76/84 | 34 |
+| rastgele yön E (tohum 4) | 24/91 | 6 / 22 | 0.004 | 0.02 | 83/84 | 35 |
+
+- **Ana ölçüt sağlanmadı** (p = 0.087 > 0.05). Artış val'deki 18 puandan 11 puana indi, drone'suz doğru 80'den 77'ye düştü.
+- **Yöne özgü değil:** rastgele yön D termal→RGB kadar iyi (termal→RGB'ye karşı 11'e 13, p = 0.84). Val'de yalnız iki rastgele yön denenmişti; bu, yöne özgü demek için azmış.
+- Ortaya çıkan: 10. katmanda görüntü tokenlarına 0.2 büyüklüğünde herhangi bir itme kararı çok oynatıyor (rastgele yönlerde 23–52/91).
+  Bu kararsızlık içinde termal→RGB'nin katkısı ayırt edilemiyor.
+- Ayar test'e bakılarak değiştirilmeyecek. Eğitimsiz müdahalelerin hiçbirinin termali güvenilir biçimde iyileştirdiği gösterilemedi; LoRA 8–14 sonucu bundan etkilenmiyor.
+- **Keşif amaçlı ek koşu** (`notebooks/07_rastgele_dagilim.ipynb`): 16 rastgele yön daha (tohum 5–20). Amaç termal→RGB'nin rastgele yönler arasındaki sırasını görmek; yukarıdaki test kararını değiştirmez.

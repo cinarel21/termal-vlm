@@ -103,7 +103,7 @@ Drone silinince YES−NO farkı 30 kırpmanın 29'unda düştü (ortalama −3.1
 Katmanı yalnız train içinde seçilen doğrusal probe, ortalama 7 düşünme tokenında 0.95 doğruluk verdi; 202 token düşünen model 0.58 (60 termal kırpma). Drone bilgisi iç temsillerde erkenden var, fakat yazılan karara taşınmıyor. Probe etiketle eğitildiğinden bu, modelin kendisiyle adil bir kıyas değildir.
 
 ### 5.6 AS5: Müdahale
-17–23. katmanlara uygulanan eğitimsiz müdahalelerin (durma yönü, gözlük, termal→RGB) hiçbiri 40 kırpmada anlamlı iyileşme vermedi. 127 kırpmalık ikinci deneyde müdahaleler erken katmanlara taşındı: termal→RGB kaydırma (10. katman, 0.2) bulunan drone sayısını 39/67'den 51/67'ye çıkardı (düzelen 16, bozulan 4; p = 0.012), drone'suz doğruluk 55/60'tan 54/60'a indi. Bu, yedi koşuldan en iyisidir ve çoklu deneme düzeltmesiyle p ≈ 0.08 olur. Kontroller etkinin yöne ve katmana özgü olduğunu gösterdi: ters yön 19/67, iki rastgele yön 29/67 ve 41/67, 20. katmanda aynı doz 34/67. Doz 0.4'e çıkınca model bozuluyor (22/67). Ayar (10. katman, 0.2) sabitlendi; bağımsız doğrulama test bölmesinde yapılacak. Gözlük erken katmanlarda da işe yaramadı.
+17–23. katmanlara uygulanan eğitimsiz müdahalelerin (durma yönü, gözlük, termal→RGB) hiçbiri 40 kırpmada anlamlı iyileşme vermedi. 127 kırpmalık ikinci deneyde müdahaleler erken katmanlara taşındı: termal→RGB kaydırma (10. katman, 0.2) bulunan drone sayısını 39/67'den 51/67'ye çıkardı (düzelen 16, bozulan 4; p = 0.012), drone'suz doğruluk 55/60'tan 54/60'a indi. Bu, yedi koşuldan en iyisidir ve çoklu deneme düzeltmesiyle p ≈ 0.08 olur. Val kontrollerinde ters yön 19/67, iki rastgele yön 29/67 ve 41/67, 20. katmanda aynı doz 34/67. Doz 0.4'e çıkınca model bozuluyor (22/67). Ayar (10. katman, 0.2) ve ölçüt önceden sabitlenip test bölmesinde bir kez koşuldu: bulunan drone 40/91'den 50/91'e çıktı, fakat fark ölçütü sağlamadı (düzelen 19, bozulan 9; p = 0.087). Üç rastgele yön 23, 52 ve 24/91 verdi; biri termal→RGB kadar iyi olduğundan etki yöne özgü sayılamaz. Sonuç: termal→RGB kaydırma doğrulanmadı; model 10. katmandaki itmelere çok duyarlı. Gözlük erken katmanlarda da işe yaramadı.
 
 Hedefli LoRA ise 128 token düşünme sonrasında bulunan drone sayısını 3/30'dan 8–14. katmanlarda 23–26/30'a, 17–23. katmanlarda 9–14/30'a çıkardı (3 tohum, drone'suz doğruluk 28–29/30). Etkili katmanlar, yamalamada görsel bilginin aktarıldığı aralıkla örtüşüyor.
 
@@ -111,7 +111,7 @@ Hedefli LoRA ise 128 token düşünme sonrasında bulunan drone sayısını 3/30
 Küçük örneklem, aynı videodan birden çok kare, tek model ve tek veri seti. Görev tam kare tespit değil, kırpma üzerinde var/yok sorusudur. Basit bir karar eşiği ayarı da düşünmesiz durumda LoRA'ya yakın denge doğruluğu veriyor (0.905'e karşı 0.93).
 
 ## 6. 2. aşama planı
-- AS5: sabitlenmiş termal→RGB ayarının test bölmesinde tek koşuyla doğrulanması (plan: `docs/sonuclar.md`).
+- AS5: 10. katmandaki rastgele itmelere duyarlılığın dağılımı (keşif amaçlı).
 - Termal ile RGB karşılaştırması; büyük ölçekli deneyler İTÜ UHeM'de; makale.
 
 ## 7. Takvim
