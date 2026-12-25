@@ -13,6 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+from sklearn.model_selection import GroupKFold
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from tvlm.budget import DEFAULT_BUDGETS, bstar_distribution, instability_rate  # noqa: E402
@@ -85,8 +86,12 @@ res, models = train_probes(Xtr, ytr, Xev, yev)
 report["probe_auroc"] = res.auroc.tolist()
 report["probe_accuracy"] = res.accuracy.tolist()
 
-# 5) Erken durdurma: en iyi katmanın probe'u ile
-best_layer = int(np.nanargmax(np.nanmean(res.auroc, axis=0)))
+# 5) Erken durdurma: tek katmanın probe'u ile
+# Katman yalnız TRAIN içinde seçilir (video gruplu 4 kat); değerlendirme kümesine bakıp seçmek sonucu şişirir.
+grp = np.array([r["crop_id"].rsplit("_", 3)[0] for r in tr])
+cv = [train_probes(Xtr[a], ytr[a], Xtr[b], ytr[b])[0].auroc
+      for a, b in GroupKFold(4).split(Xtr, ytr, grp)]
+best_layer = int(np.nanargmax(np.nanmean(cv, axis=(0, 1))))
 ck = tr[0]["checkpoints"]
 probs = np.stack([models[(c, best_layer)].predict_proba(Xev[:, c, best_layer])[:, 1]
                   for c in range(len(ck))], axis=1)
@@ -94,7 +99,7 @@ full_dec = np.array([int(r["sweep_logit_diff"]["512"] > 0) for r in ev])
 rlens = np.array([r["reasoning_len"] for r in ev])
 ee = early_exit(probs, ck, args.threshold, full_dec, rlens)
 report["early_exit"] = {
-    "threshold": args.threshold, "probe_layer_index": best_layer,
+    "threshold": args.threshold, "probe_layer": tr[0]["probe_layers"][best_layer], "layer_selected_on": "train_cv",
     "mean_tokens_full": float(rlens.mean()), "mean_tokens_exit": float(ee["tokens"].mean()),
     "acc_full": float((full_dec == yev).mean()), "acc_exit": float((ee["decisions"] == yev).mean()),
 }
