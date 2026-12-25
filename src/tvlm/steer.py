@@ -41,6 +41,12 @@ def compute_direction(pos: np.ndarray, neg: np.ndarray, normalize: bool = True) 
     return d
 
 
+def random_direction(d: int, seed: int) -> np.ndarray:
+    """Birim uzunlukta rastgele yön (yönlendirme deneylerinin kontrolü)."""
+    v = np.random.default_rng(seed).standard_normal(d).astype(np.float32)
+    return v / np.linalg.norm(v)
+
+
 def parse_decision(text: str) -> Optional[int]:
     """Üretilen metindeki son 'DECISION: YES/NO' satırını okur. 1=drone, 0=değil, None=yok."""
     m = re.findall(r"DECISION\s*:\s*(YES|NO)", text, flags=re.IGNORECASE)

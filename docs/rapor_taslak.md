@@ -99,15 +99,19 @@ Görüntüye giden dikkat payı düşüncenin başında 0.075, sonunda 0.018. RG
 ### 5.4 AS3: Karar termal kanıttan mı geliyor?
 Drone silinince YES−NO farkı 30 kırpmanın 29'unda düştü (ortalama −3.17 → −7.88): model termal kanıta tepki veriyor, ama bu tepki YES demeye yetmiyor. Görüntü tokenlarının nedensel etkisi 10. katmanda 0.92, 14'te 0.25, 18'den sonra 0. `[Şekil: 08_mekanizma, sağ]`
 
-### 5.5 AS5: Müdahale
-Eğitimsiz müdahalelerin (durma yönü, gözlük, termal→RGB; 17–23. katmanlar) hiçbiri 40 kırpmada anlamlı iyileşme vermedi. Hedefli LoRA ise 128 token düşünme sonrasında bulunan drone sayısını 3/30'dan 8–14. katmanlarda 23–26/30'a, 17–23. katmanlarda 9–14/30'a çıkardı (3 tohum, drone'suz doğruluk 28–29/30). Etkili katmanlar, yamalamada görsel bilginin aktarıldığı aralıkla örtüşüyor.
+### 5.5 AS4: İç sinyalle erken durdurma
+Katmanı yalnız train içinde seçilen doğrusal probe, ortalama 7 düşünme tokenında 0.95 doğruluk verdi; 202 token düşünen model 0.58 (60 termal kırpma). Drone bilgisi iç temsillerde erkenden var, fakat yazılan karara taşınmıyor. Probe etiketle eğitildiğinden bu, modelin kendisiyle adil bir kıyas değildir.
 
-### 5.6 Sınırlar
+### 5.6 AS5: Müdahale
+17–23. katmanlara uygulanan eğitimsiz müdahalelerin (durma yönü, gözlük, termal→RGB) hiçbiri 40 kırpmada anlamlı iyileşme vermedi. 127 kırpmalık ikinci deneyde müdahaleler erken katmanlara taşındı: termal→RGB kaydırma (10. katman, 0.2) bulunan drone sayısını 39/67'den 51/67'ye çıkardı (düzelen 16, bozulan 4; p = 0.012), drone'suz doğruluk 55/60'tan 54/60'a indi. Bu yedi koşuldan en iyisidir ve çoklu deneme düzeltmesiyle p ≈ 0.08 olur; rastgele yön kontrolü koşulmadan kanıt sayılmaz. Gözlük erken katmanlarda da işe yaramadı.
+
+Hedefli LoRA ise 128 token düşünme sonrasında bulunan drone sayısını 3/30'dan 8–14. katmanlarda 23–26/30'a, 17–23. katmanlarda 9–14/30'a çıkardı (3 tohum, drone'suz doğruluk 28–29/30). Etkili katmanlar, yamalamada görsel bilginin aktarıldığı aralıkla örtüşüyor.
+
+### 5.7 Sınırlar
 Küçük örneklem, aynı videodan birden çok kare, tek model ve tek veri seti. Görev tam kare tespit değil, kırpma üzerinde var/yok sorusudur. Basit bir karar eşiği ayarı da düşünmesiz durumda LoRA'ya yakın denge doğruluğu veriyor (0.905'e karşı 0.93).
 
 ## 6. 2. aşama planı
-- AS4: probe tabanlı erken durdurma; token tasarrufu ve doğruluk kaybı.
-- AS5: gözlük ve termal→RGB kaydırmanın 8–14. katmanlara taşınması, geç katman kontrolüyle (129 val kırpması).
+- AS5: termal→RGB kaydırmanın kontrolleri (rastgele yön, ters yön, geç katman, doz); ayar sabitlendikten sonra test bölmesinde tek koşu.
 - Termal ile RGB karşılaştırması; büyük ölçekli deneyler İTÜ UHeM'de; makale.
 
 ## 7. Takvim

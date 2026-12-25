@@ -17,6 +17,12 @@ def test_compute_direction_unit_and_sign():
     assert np.allclose(d, [1.0, 0.0])
 
 
+def test_random_direction_unit_and_reproducible():
+    a, b = S.random_direction(64, 0), S.random_direction(64, 0)
+    assert np.allclose(a, b) and np.isclose(np.linalg.norm(a), 1.0)
+    assert abs(float(a @ S.random_direction(64, 1))) < 0.9
+
+
 def test_parse_decision_takes_last():
     assert S.parse_decision("hmm DECISION: NO ... wait\nDECISION: YES") == 1
     assert S.parse_decision("decision : no") == 0

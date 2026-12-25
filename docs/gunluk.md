@@ -40,3 +40,6 @@
 - LoRA 17–23 yorumu düzeltildi: düşünmeyle kayıp 3 tohumun 2'sinde var.
 - Erken durdurma analizinde katman seçimi hatası düzeltildi.
 - Sırada: müdahaleleri 8–14. katmanlara taşıyan deney (`notebooks/04_dogru_katman.ipynb`).
+- Aynı gün: deney tamamlandı (127 val kırpması). Termal→RGB 0.2, 10. katmanda drone'lu doğruyu 39/67'den 51/67'ye çıkardı; gözlük erken katmanda da işe yaramadı.
+- Erken durdurma düzeltilmiş katman seçimiyle yeniden koşuldu, sonuç değişmedi (7 token, 0.95).
+- Sırada: rastgele yön, ters yön ve doz kontrolleri (`notebooks/05_t2r_kontrol.ipynb`); ayar sabitlenince test bölmesinde bir kez koşu.

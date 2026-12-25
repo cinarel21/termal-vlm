@@ -16,6 +16,7 @@ Görsel dil modelleri (VLM) bir görüntüye bakıp adım adım düşünerek kar
 - **Düşünmek termalde az işe yarıyor.** 512 token düşününce bulunan drone oranı renkli görüntüde %32'den %81'e, termalde %3'ten %29'a çıkıyor.
 - **Görsel bilgi 10–16. katmanlar arasında aktarılıyor.** Sonrasında görüntü tokenlarını değiştirmek kararı etkilemiyor.
 - **Müdahalenin yeri önemli.** Düşünme açıkken 8–14. katmanlara küçük bir LoRA bulunan drone sayısını 3/30'dan 23–26/30'a çıkarıyor; 17–23. katmanlarda 9–14/30.
+- **Eğitimsiz müdahalede ilk umut verici işaret.** 10. katmanda termal→RGB kaydırma, bulunan drone sayısını 39/67'den 51/67'ye çıkardı. Yedi koşuldan biri olduğu için kontrolleri koşuluyor.
 
 Örneklemler küçük; ayrıntılar, sınırlar ve ham veri: [docs/sonuclar.md](docs/sonuclar.md).
 
@@ -54,11 +55,13 @@ scripts/
   11_lora_hedefli.py       seçilen katmanlara LoRA
   12_esik_kiyas.py         kıyas çizgisi: yalnız eşik ayarı
   13_mekanizma_ozet.py     mekanizma koşusunun özet verisi ve şekli
+  14_mudahale_kiyas.py     müdahaleleri aynı kırpmalarda karşılaştırma (işaret testi)
 notebooks/
   01_ilk_veriler.ipynb     Kaggle: veri incelemesi + ilk deneme + şekiller
   02_mudahale.ipynb        gözlük + düşünme açıkken LoRA
   03_mekanizma.ipynb       ölçüm, yamalama, analiz, müdahale
   04_dogru_katman.ipynb    müdahaleleri 8–14. katmanlara taşıma
+  05_t2r_kontrol.ipynb     termal→RGB kontrolleri: rastgele yön, ters yön, doz
 tests/                     modelden bağımsız birim testleri (CPU)
 docs/                      sunum, rapor taslağı, literatür, Kaggle rehberi, günlük
 ```

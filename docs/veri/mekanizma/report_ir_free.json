@@ -225,9 +225,10 @@
   ],
   "early_exit": {
     "threshold": 0.9,
-    "probe_layer_index": 4,
+    "probe_layer": 27,
+    "layer_selected_on": "train_cv",
     "mean_tokens_full": 201.66666666666666,
-    "mean_tokens_exit": 6.133333333333334,
+    "mean_tokens_exit": 6.933333333333334,
     "acc_full": 0.5833333333333334,
     "acc_exit": 0.95
   }

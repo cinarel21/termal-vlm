@@ -4,7 +4,7 @@ Aşama A (kalibrasyon, TRAIN): müdahale yönlerini hesapla
   * durma yönü: muhakeme sonundaki gizli durum - muhakeme ortasındaki gizli durum
   * termal->RGB yönü: aynı karelerin RGB ve IR görüntü-token ortalamaları farkı (--rgb-manifest)
 Aşama B (değerlendirme, VAL): her örnekte koşulları karşılaştır
-  * base, halt(alpha), boost(alpha), t2r(alpha)
+  * base, halt(alpha), boost(alpha), t2r(alpha), rand(alpha; t2r için rastgele yön kontrolü)
   Ölçütler: doğruluk, muhakeme uzunluğu (token), süre, karar verememe oranı.
 
 python scripts/06_intervene.py --manifest .../manifest_ir.csv --rgb-manifest .../manifest_rgb.csv \
@@ -37,7 +37,9 @@ ap.add_argument("--limit", type=int, default=60)
 ap.add_argument("--max-new", type=int, default=512)
 ap.add_argument("--halt", default="0.05,0.1")
 ap.add_argument("--boost", default="1.5,2.0")
-ap.add_argument("--t2r", default="")
+ap.add_argument("--t2r", default="", help="eksi değer için --t2r=-0.2 biçiminde yazın")
+ap.add_argument("--rand", default="", help="rastgele yön kontrolü: t2r ile aynı yer ve büyüklük")
+ap.add_argument("--rand-seeds", type=int, default=2)
 ap.add_argument("--out", required=True)
 args = ap.parse_args()
 
@@ -48,7 +50,7 @@ def floats(s):
 
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
-halts, boosts, t2rs = floats(args.halt), floats(args.boost), floats(args.t2r)
+halts, boosts, t2rs, rands = floats(args.halt), floats(args.boost), floats(args.t2r), floats(args.rand)
 
 attn = "eager"
 if boosts:
@@ -105,10 +107,16 @@ else:
             print(f"termal->RGB yönü: {len(ir_m)} eşleşmiş kareden")
     np.savez(dir_path, **D)
 
+# Kontrol: herhangi bir yönde aynı büyüklükte itme de aynı etkiyi veriyor mu?
+rand_names = [f"rand{s}" for s in range(args.rand_seeds)] if rands else []
+for s, name in enumerate(rand_names):
+    D[name] = S.random_direction(len(D["halt"]), seed=s)
+
 # ------------------------------------------------------------------ B) değerlendirme
 conds = [("base", None, 0.0)] + [("halt", "halt", a) for a in halts] + \
         [("boost", None, a) for a in boosts] + \
-        ([("t2r", "t2r", a) for a in t2rs] if "t2r" in D else [])
+        ([("t2r", "t2r", a) for a in t2rs] if "t2r" in D else []) + \
+        [(n, n, a) for n in rand_names for a in rands]
 eval_rows = [r for r in ir_rows if r["split"] == "val"][: args.limit]
 stats = defaultdict(lambda: {"correct": 0, "nodec": 0, "tokens": [], "secs": [], "n": 0})
 
@@ -121,8 +129,8 @@ for i, r in enumerate(eval_rows):
         steers = []
         if dkey == "halt":
             steers = [S.ResidualSteer(layer, torch.from_numpy(D["halt"]), a, "generated")]
-        elif dkey == "t2r":
-            steers = [S.ResidualSteer(layer, torch.from_numpy(D["t2r"]), a, "image", img_pos)]
+        elif dkey is not None:  # t2r veya rastgele kontrol: görüntü tokenlarına
+            steers = [S.ResidualSteer(layer, torch.from_numpy(D[dkey]), a, "image", img_pos)]
         torch.cuda.synchronize()
         t0 = time.time()
         with S.residual_steering(layers, steers):

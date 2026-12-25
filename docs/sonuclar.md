@@ -328,8 +328,34 @@ geri geldiği var: (yamalı − bozuk) / (temiz − bozuk), ortalamalar üzerind
 - Yamalamaya göre gözlük ve termal→RGB geç katmanlara uygulanmıştı: 18'den sonra görüntü tokenları karara etki etmiyor.
   Sıradaki deney aynı müdahaleleri 8–14'e taşıyor (`notebooks/04_dogru_katman.ipynb`).
 
-### Erken durdurma: ön sonuç, kullanılmayacak
+### Erken durdurma (düzeltilmiş)
 
-Rapor probe'la 6 tokende 0.95 doğruluk verdi (tam düşünme 0.58). Ancak probe katmanı değerlendirme kümesine bakılarak seçilmişti, yani
-sayı iyimser. `05_analyze.py` düzeltildi (katman yalnız train içinde, video gruplu çapraz doğrulamayla seçiliyor) ve yeniden koşuluyor.
-Ayrıca probe etiketle eğitiliyor; tam düşünen modelle kıyası adil bir "aynı model" kıyası değil.
+Probe katmanı artık yalnız train içinde, video gruplu çapraz doğrulamayla seçiliyor (27. katman; önceki koşuda değerlendirme kümesine
+bakılarak seçilmişti). Düzeltmeden sonra da sonuç aynı: ortalama 7 tokende 0.95 doğruluk; 202 token düşünen model 0.58 (60 termal kırpma, 16 video).
+
+- Drone bilgisi iç temsillerde neredeyse en baştan okunabiliyor; model bunu yazdığı karara taşıyamıyor.
+- Probe etiketle eğitiliyor, model eğitilmiyor. Yani bu "daha az düşünmek daha iyi" kanıtı ya da aynı modelin adil kıyası değil.
+
+## 25 Aralık: müdahaleleri doğru katmana taşıma
+
+Kaggle T4 ×2, val'in 67 videosundan birer kare: 127 termal kırpma (67 drone'lu, 60 drone'suz). Model serbestçe düşünüp kararını kendisi yazıyor (en çok 512 token).
+Ham kararlar ve özet: `docs/veri/dogru_katman/`; hesap: `scripts/14_mudahale_kiyas.py`. p: aynı kırpmalarda iki yönlü işaret testi, drone'lular;
+"çekim p" aynı çekimin videolarını tek sayar (26 çekim).
+
+| Koşul (katman) | Drone'lu doğru | Düzelen / bozulan | p | çekim p | Drone'suz doğru |
+|---|---|---|---|---|---|
+| müdahalesiz | 39/67 | – | – | – | 55/60 |
+| gözlük ×2 (8–14) | 34/67 | 4 / 9 | 0.27 | 0.29 | 56/60 |
+| gözlük ×4 (8–14) | 35/67 | 5 / 9 | 0.42 | 0.39 | 54/60 |
+| termal→RGB 0.05 (10) | 44/67 | 10 / 5 | 0.30 | 0.45 | 54/60 |
+| termal→RGB 0.1 (10) | 44/67 | 10 / 5 | 0.30 | 0.23 | 54/60 |
+| **termal→RGB 0.2 (10)** | **51/67** | 16 / 4 | 0.012 | 0.039 | 54/60 |
+| geç kontrol: gözlük ×4 (17–23) | 37/67 | 8 / 10 | 0.82 | 0.75 | 58/60 |
+| geç kontrol: termal→RGB 0.1 (20) | 34/67 | 3 / 8 | 0.23 | 0.34 | 55/60 |
+
+- **Umut verici, henüz kanıt değil:** termal→RGB 0.2, eğitim olmadan bulunan drone oranını 0.58'den 0.76'ya çıkardı, yanlış alarm artmadan.
+  Ancak yedi koşuldan en iyisi; çoklu deneme düzeltmesiyle (Bonferroni) p ≈ 0.08. Drone'lu ve drone'suz birlikte p = 0.052.
+- Aynı doz (0.1) 10. katmanda 44, 20. katmanda 34 doğru: yön yamalamanın öngördüğü gibi. Geç katmanda 0.2 henüz denenmedi.
+- **Gözlük erken katmanda da işe yaramadı.** Yerin yanlış olması gözlüğün başarısızlığını açıklamıyor.
+- Müdahalesiz oran (0.58) yukarıdaki bütçe tablosundan (0.29) farklı: burada kırpmalar farklı ve karar zorla okunmuyor, modelin yazdığı karar sayılıyor.
+- Eksik kontroller `notebooks/05_t2r_kontrol.ipynb` içinde koşuluyor: rastgele yön, ters yön, geç katmanda 0.2, daha yüksek doz.
