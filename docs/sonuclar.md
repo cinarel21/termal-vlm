@@ -256,8 +256,80 @@ Asıl soru: model önce 128 token **düşündükten sonra** karar bozuluyor mu? 
 Üç tohumun ortalaması, düşünce sonrası drone'lu doğru: **8–14: 25.0/30**, **17–23: 11.3/30**, düzenlemesiz 3/30.
 
 - 8–14 sonucu tohumdan bağımsız: düşünmeden de düşünerek de kararlı.
-- 17–23 düşünmeden okunduğunda tohuma göre iyi de olabiliyor (denge 0.77–0.92), ama **düşünce eklendiğinde kazancın çoğu kayboluyor** (9–14/30).
-  Yani karar katmanlarındaki düzeltme düşünce sırasında üretilen metin tarafından "eziliyor"; orta katmanlardaki
-  düzeltme ise düşünceyi de etkileyip karara kadar taşınıyor.
-- Bu, projenin ana sorusuna doğrudan bir cevap: düşünen modelde müdahalenin yeri önemli; düşünceden önce, görsel
-  bilginin dil temsiline geçtiği katmanlara yapılmalı.
+- **Düzeltme (25 Aralık):** burada önce 178 kırpmalık B=0 sonucu ile 60 kırpmalık düşünme sonucu kıyaslanmıştı.
+  Aynı 30 drone'lu kırpmada B=0 → düşünce sonrası doğru sayısı:
+
+  | | Tohum 0 | Tohum 1 | Tohum 2 |
+  |---|---|---|---|
+  | LoRA 8–14 | 23 → 23 | 23 → 26 | 24 → 26 |
+  | LoRA 17–23 | 7 → 9 | 22 → 11 | 24 → 14 |
+
+  17–23'te düşünmeyle gelen kayıp üç tohumun ikisinde var; tohum 0 düşünmeden de zayıftı. 8–14 hiçbir tohumda kaybetmiyor.
+- Olası açıklama: geç katmandaki düzeltme düşünce metni uzadıkça etkisini yitiriyor. Bu bir yorumdur, ayrıca sınanmadı.
+- Sınır: 60 kırpma, 3 tohum, tek model, tek veri seti.
+
+## 2026-12-25 · Mekanizma deneyleri (`03`, `04`, `05`, `06`; Kaggle T4, 21 Aralık koşusu)
+
+Val bölmesi. Ana ölçüm: 60 termal + 60 RGB kırpma (31 drone'lu + 29 drone'suz, 16 video). Yamalama: her birinde 30 drone'lu
+kırpma (15 video). Aynı videodan birden çok kare olduğu için örnekler tam bağımsız değil. Veri: `veri/mekanizma/`.
+
+![Mekanizma özeti](figures/08_mekanizma.png)
+
+### Ne zaman? Düşünme bütçesine göre karar
+
+| Düşünülen token | 0 | 32 | 64 | 128 | 256 | 512 |
+|---|---|---|---|---|---|---|
+| Termal: bulunan drone (TPR) | 0.03 | 0.03 | 0.16 | 0.19 | 0.23 | 0.29 |
+| Termal: TNR | 1.00 | 1.00 | 0.97 | 0.97 | 0.97 | 0.90 |
+| Termal: AUROC | 0.961 | 0.961 | 0.922 | 0.895 | 0.893 | 0.892 |
+| RGB: bulunan drone (TPR) | 0.32 | 0.48 | 0.58 | 0.71 | 0.77 | 0.81 |
+| RGB: TNR | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| RGB: AUROC | 0.994 | 0.999 | 0.997 | 0.989 | 0.989 | 0.989 |
+
+- Düşünmek RGB'de drone bulmayı 0.32'den 0.81'e çıkarıyor; termalde yalnız 0.03'ten 0.29'a.
+- Termalde düşündükçe ayırt etme gücü (AUROC) artmıyor, 0.96'dan 0.89'a iniyor.
+- Termal drone'lu kırpmaların %71'inde kararlı doğru karara hiçbir bütçede ulaşılmıyor (B\* yok).
+- Karar işareti ortalama 21. katmanda (B=0) ve 17. katmanda (B=512) sabitleniyor.
+
+### Nereye bakıyor? Görüntüye giden dikkat payı (ilk 32 → son 32 token)
+
+Termal 0.075 → 0.018, RGB'de drone'lu 0.079 → 0.022. Düşüş iki modalitede benzer; termaldeki başarısızlığı tek başına açıklamıyor.
+
+### Neden? Aktivasyon yamalama (B=0)
+
+Drone'u silinmiş görüntüde, bir katmandaki görüntü tokenları temiz görüntününkiyle değiştiriliyor. Tabloda YES−NO farkının ne kadarının
+geri geldiği var: (yamalı − bozuk) / (temiz − bozuk), ortalamalar üzerinden.
+
+| Katman | 4 | 8 | 10 | 12 | 14 | 16 | 18+ |
+|---|---|---|---|---|---|---|---|
+| Termal, tüm görüntü | 0.95 | 0.93 | 0.92 | 0.58 | 0.25 | 0.13 | 0.00 |
+| Termal, yalnız drone bölgesi | 0.58 | 0.50 | 0.35 | 0.10 | 0.05 | 0.02 | 0.00 |
+| RGB, tüm görüntü | 0.93 | 0.86 | 0.83 | 0.35 | 0.07 | 0.05 | 0.00 |
+| RGB, yalnız drone bölgesi | 0.70 | 0.62 | 0.50 | 0.08 | 0.03 | 0.01 | 0.00 |
+
+- Model termalde de drone'a tepki veriyor: drone silinince Δ −3.17'den −7.88'e iniyor (30 kırpmanın 29'unda). Sorun hiç görmemesi değil,
+  gördüğünün YES demeye yetmemesi.
+- Görüntü tokenlarının karara etkisi 10–16. katmanlar arasında bitiyor, 18'den sonra sıfır. Bilgi o noktada metin tokenlarına geçmiş oluyor.
+- LoRA 8–14'ün düşünmeye dayanıklı, 17–23'ün zayıf olması bununla uyumlu. Yamalama düşünmeden okunan kararda yapıldı; LoRA etkisinin
+  nedeni olduğunu tek başına kanıtlamaz.
+
+### Eğitimsiz müdahaleler (40 kırpma: 21 drone'lu + 19 drone'suz, modelin kendi yazdığı karar)
+
+| Koşul (katman) | Drone'lu doğru | Drone'suz doğru | Düzelen / bozulan | p (işaret testi) | Ort. düşünce |
+|---|---|---|---|---|---|
+| müdahalesiz | 8/21 | 16/19 | – | – | 207 |
+| durma yönü 0.05 (20) | 6/21 | 16/19 | 1 / 3 | 0.62 | 207 |
+| durma yönü 0.1 (20) | 8/21 | 17/19 | 3 / 2 | 1.00 | 214 |
+| gözlük ×2 (17–23) | 9/21 | 17/19 | 3 / 1 | 0.62 | 205 |
+| gözlük ×4 (17–23) | 9/21 | 17/19 | 4 / 2 | 0.69 | 234 |
+| termal→RGB 0.05 (20) | 10/21 | 16/19 | 2 / 0 | 0.50 | 234 |
+
+- Hiçbiri anlamlı bir iyileşme vermedi; durma yönü düşünceyi kısaltmadı. Karar yazmadan biten çıktılar yanlış sayıldı.
+- Yamalamaya göre gözlük ve termal→RGB geç katmanlara uygulanmıştı: 18'den sonra görüntü tokenları karara etki etmiyor.
+  Sıradaki deney aynı müdahaleleri 8–14'e taşıyor (`notebooks/04_dogru_katman.ipynb`).
+
+### Erken durdurma: ön sonuç, kullanılmayacak
+
+Rapor probe'la 6 tokende 0.95 doğruluk verdi (tam düşünme 0.58). Ancak probe katmanı değerlendirme kümesine bakılarak seçilmişti, yani
+sayı iyimser. `05_analyze.py` düzeltildi (katman yalnız train içinde, video gruplu çapraz doğrulamayla seçiliyor) ve yeniden koşuluyor.
+Ayrıca probe etiketle eğitiliyor; tam düşünen modelle kıyası adil bir "aynı model" kıyası değil.

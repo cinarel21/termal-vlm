@@ -65,7 +65,7 @@ Ayrıntılı ve kaynaklı liste: `docs/literatur.md`. Rapor için özet gruplar:
 ### 4.1 Veri
 - **Anti-UAV300** [Jiang vd., 2021]: eşlenmiş RGB ve IR videolar, kare başına `exist` ve `gt_rect` etiketleri, hazır video düzeyinde train/val/test bölmesi. MIT lisansı.
 - Bölme korunur: probe'lar train'de eğitilir, eşikler val'de seçilir, test en sona saklanır.
-- Veri özeti (Kaggle çıktısından doldurulacak): video sayısı `[...]`, drone boyutu medyanı `[...]` piksel, boyut sınıfları (tiny <16, small <32, medium <96, large) `[...]`.
+- Veri özeti: 318 IR/RGB video çifti (train 160, val 67, test 91), drone boyutu medyanı 37,1 piksel; boyut sınıfları: tiny (<16) 1.411, small (<32) 77.917, medium (<96) 213.309, large 270 kutu.
 
 ### 4.2 Örnek üretimi
 - **Pozitif:** drone kutusunun 4 katı bağlamla kare kırpma (en az 112 px), 448×448'e ölçeklenir.
@@ -85,18 +85,29 @@ Ayrıntılı ve kaynaklı liste: `docs/literatur.md`. Rapor için özet gruplar:
 ### 4.5 Yazılım
 Tüm kod `github.com/cinarel21/termal-vlm` adresindedir. Model gerektirmeyen bileşenler birim testleriyle doğrulanmıştır. GPU deneyleri Kaggle (T4, 16 GB) üzerinde koşulur.
 
-## 5. 1. aşama bulguları
-> Kaggle deneyleri tamamlandıkça doldurulacak. Burada uydurma sayı yok.
+## 5. Bulgular
+Ayrıntılı tablolar: `docs/sonuclar.md`.
 
 - 5.1 Veri seti özeti ve örnek görüntüler: `[Şekil: 01_veri_ozeti, 02_termal_rgb_ornekler, 03_kirpmalar]`
-- 5.2 İlk deneme (n = `[...]`): bütçeye göre karar `[Şekil: 04_butce_karar]`, karar katmanı `[Şekil: 05_logit_lens]`, görsel dikkat `[Şekil: 06_dikkat]`
-- 5.3 IR val üzerinde AS1/AS2 (n = `[...]`): B\* dağılımı `[...]`, kararsızlık oranı `[...]`, probe sonuçları `[...]`
+
+### 5.2 AS1: Karar ne zaman oluşuyor?
+Val bölmesinden 60 termal ve 60 RGB kırpmada (31 drone'lu, 29 drone'suz) düşünme bütçesi 0'dan 512 tokena çıkınca bulunan drone oranı RGB'de 0.32'den 0.81'e, termalde yalnız 0.03'ten 0.29'a yükseldi. Termalde AUROC 0.96'dan 0.89'a indi. Drone'lu termal kırpmaların %71'inde kararlı doğru karara hiçbir bütçede ulaşılmadı. Karar işareti ortalama 17–21. katmanlarda sabitlendi. `[Şekil: 08_mekanizma, sol]`
+
+### 5.3 AS2: Düşünürken nereye bakıyor?
+Görüntüye giden dikkat payı düşüncenin başında 0.075, sonunda 0.018. RGB'de düşüş benzer olduğundan bu tek başına termaldeki başarısızlığı açıklamıyor.
+
+### 5.4 AS3: Karar termal kanıttan mı geliyor?
+Drone silinince YES−NO farkı 30 kırpmanın 29'unda düştü (ortalama −3.17 → −7.88): model termal kanıta tepki veriyor, ama bu tepki YES demeye yetmiyor. Görüntü tokenlarının nedensel etkisi 10. katmanda 0.92, 14'te 0.25, 18'den sonra 0. `[Şekil: 08_mekanizma, sağ]`
+
+### 5.5 AS5: Müdahale
+Eğitimsiz müdahalelerin (durma yönü, gözlük, termal→RGB; 17–23. katmanlar) hiçbiri 40 kırpmada anlamlı iyileşme vermedi. Hedefli LoRA ise 128 token düşünme sonrasında bulunan drone sayısını 3/30'dan 8–14. katmanlarda 23–26/30'a, 17–23. katmanlarda 9–14/30'a çıkardı (3 tohum, drone'suz doğruluk 28–29/30). Etkili katmanlar, yamalamada görsel bilginin aktarıldığı aralıkla örtüşüyor.
+
+### 5.6 Sınırlar
+Küçük örneklem, aynı videodan birden çok kare, tek model ve tek veri seti. Görev tam kare tespit değil, kırpma üzerinde var/yok sorusudur. Basit bir karar eşiği ayarı da düşünmesiz durumda LoRA'ya yakın denge doğruluğu veriyor (0.905'e karşı 0.93).
 
 ## 6. 2. aşama planı
-- AS3: aktivasyon yamalama (tüm görüntü tokenları ve yalnız drone bölgesi).
 - AS4: probe tabanlı erken durdurma; token tasarrufu ve doğruluk kaybı.
-- AS5: durma yönü, görsel dikkat güçlendirme, termal→RGB temsil kaydırma; doğruluk, token, süre.
-- WeightWatcher ile katman analizi ve yalnızca seçilen katmanlarda LoRA ince ayarı.
+- AS5: gözlük ve termal→RGB kaydırmanın 8–14. katmanlara taşınması, geç katman kontrolüyle (129 val kırpması).
 - Termal ile RGB karşılaştırması; büyük ölçekli deneyler İTÜ UHeM'de; makale.
 
 ## 7. Takvim

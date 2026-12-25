@@ -9,6 +9,16 @@ Görsel dil modelleri (VLM) bir görüntüye bakıp adım adım düşünerek kar
 - Literatür taraması: [docs/literatur.md](docs/literatur.md)
 - Çalışma günlüğü: [docs/gunluk.md](docs/gunluk.md)
 
+## Şu ana kadarki bulgular
+
+![Mekanizma özeti](docs/figures/08_mekanizma.png)
+
+- **Düşünmek termalde az işe yarıyor.** 512 token düşününce bulunan drone oranı renkli görüntüde %32'den %81'e, termalde %3'ten %29'a çıkıyor.
+- **Görsel bilgi 10–16. katmanlar arasında aktarılıyor.** Sonrasında görüntü tokenlarını değiştirmek kararı etkilemiyor.
+- **Müdahalenin yeri önemli.** Düşünme açıkken 8–14. katmanlara küçük bir LoRA bulunan drone sayısını 3/30'dan 23–26/30'a çıkarıyor; 17–23. katmanlarda 9–14/30.
+
+Örneklemler küçük; ayrıntılar, sınırlar ve ham veri: [docs/sonuclar.md](docs/sonuclar.md).
+
 ## Araştırma soruları
 
 | | Soru | Yöntem |
@@ -39,8 +49,16 @@ scripts/
   06_intervene.py          müdahale deneyleri: doğruluk, token, süre karşılaştırması
   07_figures.py            şekiller (veri örnekleri, bütçe, logit lens, dikkat)
   08_weightwatcher.py      ağırlık spektrumu analizi: katman başına α (GPU gerekmez)
+  09_dusunce_mudahale.py   gözlük: düşünürken görüntüye dikkati güçlendirme
+  10_agirlik_duzenleme.py  ağırlıkları doğrudan değiştirme, düşünme açıkken test
+  11_lora_hedefli.py       seçilen katmanlara LoRA
+  12_esik_kiyas.py         kıyas çizgisi: yalnız eşik ayarı
+  13_mekanizma_ozet.py     mekanizma koşusunun özet verisi ve şekli
 notebooks/
   01_ilk_veriler.ipynb     Kaggle: veri incelemesi + ilk deneme + şekiller
+  02_mudahale.ipynb        gözlük + düşünme açıkken LoRA
+  03_mekanizma.ipynb       ölçüm, yamalama, analiz, müdahale
+  04_dogru_katman.ipynb    müdahaleleri 8–14. katmanlara taşıma
 tests/                     modelden bağımsız birim testleri (CPU)
 docs/                      sunum, rapor taslağı, literatür, Kaggle rehberi, günlük
 ```

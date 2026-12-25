@@ -33,3 +33,10 @@
 
 ## 2026-12-22
 - LoRA tohum tekrarı (3 tohum) tamamlandı: düşünce sonrası drone'lu doğru 8–14 için 23–26/30, 17–23 için 9–14/30. 17–23'ün düşünmeden kazancı düşünce eklenince kayboluyor.
+
+## 2026-12-25
+- Mekanizma koşusunun sonuçları indirildi ve çözümlendi. Düşünmek RGB'de işe yarıyor (0.32 → 0.81), termalde çok az (0.03 → 0.29).
+- Yamalama: görüntü tokenlarının karara etkisi 10–16. katmanlar arasında bitiyor. Gözlük ve termal→RGB denemeleri bu yüzden geç katmandaydı.
+- LoRA 17–23 yorumu düzeltildi: düşünmeyle kayıp 3 tohumun 2'sinde var.
+- Erken durdurma analizinde katman seçimi hatası düzeltildi.
+- Sırada: müdahaleleri 8–14. katmanlara taşıyan deney (`notebooks/04_dogru_katman.ipynb`).
