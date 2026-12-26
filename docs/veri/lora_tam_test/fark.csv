@@ -1,0 +1,22 @@
+lora,kiyas,fark,alt,ust
+lora_17_23_s0,base,0.027,-0.0179,0.0684
+lora_17_23_s0,esik_dusunmeli,-0.0926,-0.1611,-0.0079
+lora_17_23_s0,esik_dusunmesiz,-0.1871,-0.2612,-0.1167
+lora_17_23_s1,base,0.0599,0.009,0.1151
+lora_17_23_s1,esik_dusunmeli,-0.0597,-0.1458,0.0308
+lora_17_23_s1,esik_dusunmesiz,-0.1541,-0.2445,-0.0714
+lora_17_23_s2,base,0.0772,0.0384,0.1209
+lora_17_23_s2,esik_dusunmeli,-0.0424,-0.122,0.0441
+lora_17_23_s2,esik_dusunmesiz,-0.1369,-0.1989,-0.071
+lora_8_14_s0,base,0.196,0.1284,0.2579
+lora_8_14_s0,esik_dusunmeli,0.0764,0.0032,0.1649
+lora_8_14_s0,esik_dusunmesiz,-0.018,-0.0698,0.0373
+lora_8_14_s0,17-23 aynı tohum,0.1691,0.108,0.2273
+lora_8_14_s1,base,0.2068,0.1107,0.2886
+lora_8_14_s1,esik_dusunmeli,0.0872,-0.0098,0.1908
+lora_8_14_s1,esik_dusunmesiz,-0.0073,-0.0696,0.0528
+lora_8_14_s1,17-23 aynı tohum,0.1468,0.0504,0.2326
+lora_8_14_s2,base,0.207,0.1203,0.2798
+lora_8_14_s2,esik_dusunmeli,0.0874,0.0025,0.183
+lora_8_14_s2,esik_dusunmesiz,-0.007,-0.0582,0.043
+lora_8_14_s2,17-23 aynı tohum,0.1298,0.044,0.2033

@@ -105,13 +105,22 @@ Katmanı yalnız train içinde seçilen doğrusal probe, ortalama 7 düşünme t
 ### 5.6 AS5: Müdahale
 17–23. katmanlara uygulanan eğitimsiz müdahalelerin (durma yönü, gözlük, termal→RGB) hiçbiri 40 kırpmada anlamlı iyileşme vermedi. 127 kırpmalık ikinci deneyde müdahaleler erken katmanlara taşındı: termal→RGB kaydırma (10. katman, 0.2) bulunan drone sayısını 39/67'den 51/67'ye çıkardı (düzelen 16, bozulan 4; p = 0.012), drone'suz doğruluk 55/60'tan 54/60'a indi. Bu, yedi koşuldan en iyisidir ve çoklu deneme düzeltmesiyle p ≈ 0.08 olur. Val kontrollerinde ters yön 19/67, iki rastgele yön 29/67 ve 41/67, 20. katmanda aynı doz 34/67. Doz 0.4'e çıkınca model bozuluyor (22/67). Ayar (10. katman, 0.2) ve ölçüt önceden sabitlenip test bölmesinde bir kez koşuldu: bulunan drone 40/91'den 50/91'e çıktı, fakat fark ölçütü sağlamadı (düzelen 19, bozulan 9; p = 0.087). Üç rastgele yön 23, 52 ve 24/91 verdi; biri termal→RGB kadar iyi olduğundan etki yöne özgü sayılamaz. Toplam 19 rastgele yönde sonuç 23–57/91 arasında değişti (ortalama 37); termal→RGB bu dağılımda üçüncü sırada kaldı (p = 0.15). `[Şekil: 09_rastgele_yonler]` Sonuç: termal→RGB kaydırma doğrulanmadı; model 10. katmandaki itmelere çok duyarlı. Gözlük erken katmanlarda da işe yaramadı.
 
-Hedefli LoRA ise 128 token düşünme sonrasında bulunan drone sayısını 3/30'dan 8–14. katmanlarda 23–26/30'a, 17–23. katmanlarda 9–14/30'a çıkardı (3 tohum, drone'suz doğruluk 28–29/30). Bu sayılar zorla okunan karardır ve 60 kırpma 4 çekimden gelir; modelin kendi yazdığı kararla bütün test videolarında tekrarı koşulmaktadır. Etkili katmanlar, yamalamada görsel bilginin aktarıldığı aralıkla örtüşüyor.
+Hedefli LoRA (rank 8, 300 adım, 3 tohum) test bölmesindeki 178 kırpmada, 512 token düşünme ve modelin kendi yazdığı kararla ölçüldü; ölçüt koşudan önce kaydedildi. 8–14. katmanlara uygulandığında bulunan drone 40/91'den 83, 86 ve 85/91'e çıktı; hiçbir drone'lu kırpma bozulmadı (p < 10⁻¹²; çekim düzeyinde 9/10 iyileşme, p = 0.004). Drone'suz doğruluk ise 83/87'den 75–76/87'ye indi (çekim düzeyinde p = 0.031). 17–23. katmanlarda sonuç 47–53/91'de kaldı. Ortalama düşünce uzunluğu 202 tokendan 8–14'te 119–148'e indi. `[Şekil: 10_lora_tam_test]`
 
-### 5.7 Sınırlar
-Küçük örneklem, aynı videodan birden çok kare, tek model ve tek veri seti. Görev tam kare tespit değil, kırpma üzerinde var/yok sorusudur. Basit bir karar eşiği ayarı da düşünmesiz durumda LoRA'ya yakın denge doğruluğu veriyor (0.905'e karşı 0.93).
+### 5.7 Tartışma
+**Neden 8–14?** Yamalama deneyinde görüntü tokenlarının etkisi 10–16. katmanlar arasında sönüyor. 17–23'e uygulanan LoRA, düşünmeden verilen kararı iki tohumda düzeltiyor (79 ve 81/91), fakat model düşününce kazancın çoğu kayboluyor (53/91). 8–14'teki düzeltme düşünceye dayanıyor (79–82 → 83–86/91). Bu, hatanın kararın okunduğu yerde değil, görsel bilginin aktarıldığı yerde olduğu yorumuyla uyumludur; doğrudan kanıtı değildir.
+
+**Düşünmek gerekli mi?** Bu görevde kazanç gösterilemedi. Düzenlemesiz modelde düşünmeden yalnız eşik ayarı 0.911 denge doğruluğu verdi; LoRA 8–14 düşünerek 0.893–0.904, düşünmeden 0.928–0.934. Düşünen model için seçilen eşik ise 0.816'da kaldı. LoRA'nın katkısı, düşünme açık kalacaksa kararı onarması ve düşünceyi kısaltmasıdır.
+
+**Duyarlılık ve yanlış alarm.** LoRA modeli YES yönüne de itiyor: drone'suz bulanık kırpmaların bir kısmında model şekli drone'a yoruyor. Kazanç (43–46 kırpma) kayıptan (7–8 kırpma) büyüktür, ama yanlış alarmın pahalı olduğu bir uygulamada bu bedel önemlidir.
+
+**Eğitimsiz müdahaleler.** Hiçbiri doğrulanmadı. 19 rastgele yönün geniş dağılımı, tek bir rastgele kontrolle yapılan yönlendirme iddialarının yanıltıcı olabileceğini gösteriyor.
+
+### 5.8 Sınırlar
+Küçük örneklem, aynı videodan birden çok kare, tek model ve tek veri seti. Görev tam kare tespit değil, kırpma üzerinde var/yok sorusudur. Test bölmesi 10 çekimden oluşur ve LoRA için daha önce de ölçülmüştür.
 
 ## 6. 2. aşama planı
-- AS5: LoRA 8–14'ün bütün test videolarında, 512 token ve modelin kendi kararıyla doğrulanması (plan: `docs/sonuclar.md`).
+- AS5: LoRA 8–14'ün yanlış alarmını azaltmak; başka bir termal veri setinde sınamak.
 - Termal ile RGB karşılaştırması; büyük ölçekli deneyler İTÜ UHeM'de; makale.
 
 ## 7. Takvim

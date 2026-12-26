@@ -15,7 +15,11 @@ Görsel dil modelleri (VLM) bir görüntüye bakıp adım adım düşünerek kar
 
 - **Düşünmek termalde az işe yarıyor.** 512 token düşününce bulunan drone oranı renkli görüntüde %32'den %81'e, termalde %3'ten %29'a çıkıyor.
 - **Görsel bilgi 10–16. katmanlar arasında aktarılıyor.** Sonrasında görüntü tokenlarını değiştirmek kararı etkilemiyor.
-- **Müdahalenin yeri önemli.** Düşünme açıkken 8–14. katmanlara küçük bir LoRA bulunan drone sayısını 3/30'dan 23–26/30'a çıkarıyor; 17–23. katmanlarda 9–14/30. (128 token sonra zorla okunan karar; modelin kendi yazdığı kararla tam test sırada.)
+- **Müdahalenin yeri önemli.** Düşünerek karar veren modelde 8–14. katmanlara küçük bir LoRA, bulunan drone sayısını 40/91'den 83–86/91'e çıkarıyor (3 tohum, ölçüt koşudan önce yazıldı); 17–23. katmanlarda 47–53/91. Bedeli yanlış alarm: drone'suz doğruluk 83/87'den 75–76/87'ye iniyor.
+- **Düşünmek yine de şart değil.** Hiç düşünmeden yalnız karar eşiğini ayarlamak da benzer denge doğruluğu veriyor (0.91'e karşı 0.89–0.90).
+
+![Tam LoRA testi](docs/figures/10_lora_tam_test.png)
+
 - **Eğitimsiz müdahale doğrulanmadı.** 10. katmanda termal→RGB kaydırma val'de umut verdi (39 → 51/67), ama önceden sabitlenen test koşusunda ölçütü geçemedi (40 → 50/91, p = 0.087) ve denenen 19 rastgele yönün 2'si en az onun kadar iyi çıktı.
 
 Örneklemler küçük; ayrıntılar, sınırlar ve ham veri: [docs/sonuclar.md](docs/sonuclar.md).
@@ -57,6 +61,7 @@ scripts/
   13_mekanizma_ozet.py     mekanizma koşusunun özet verisi ve şekli
   14_mudahale_kiyas.py     müdahaleleri aynı kırpmalarda karşılaştırma (işaret testi)
   15_rastgele_dagilim.py   rastgele yönlerin dağılımı ve şekli
+  16_lora_tam_test.py      tam LoRA testinin kıyasları ve şekli
 notebooks/
   01_ilk_veriler.ipynb     Kaggle: veri incelemesi + ilk deneme + şekiller
   02_mudahale.ipynb        gözlük + düşünme açıkken LoRA

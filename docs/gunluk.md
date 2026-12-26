@@ -52,3 +52,5 @@
 - 19 rastgele yönün dağılımı çıkarıldı: 23–57/91, ortalama 37. Termal→RGB (50) şanstan ayırt edilemiyor (sıra p = 0.15).
 - LoRA'nın düşünme testinde kararın zorla okunduğu ve 60 kırpmanın 4 çekimden geldiği belgelere yazıldı.
 - Tam LoRA testi planlandı (`notebooks/08_lora_tam_test.ipynb`): tüm test videoları, 512 token, modelin kendi kararı.
+- Tam LoRA testi tamamlandı, ölçüt sağlandı: LoRA 8–14 ile bulunan drone 40/91 → 83–86/91 (3 tohum). Drone'suz doğruluk 83/87 → 75–76/87. 17–23'te 47–53/91.
+- Düşünmeden yalnız eşik ayarı da benzer denge doğruluğu veriyor (0.911); bu görevde düşünmenin kazancı gösterilemedi. Raporun bulgu ve tartışma bölümleri yazıldı.

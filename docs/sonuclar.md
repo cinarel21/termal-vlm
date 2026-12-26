@@ -440,3 +440,27 @@ Yön aynı, ama çoğu çıktı yarım kalmış. Ayrıca bu 60 kırpma yalnız 4
 - **İkincil:** drone'suz doğruluk, 8–14'e karşı 17–23, çekim düzeyinde test, zorla okunan karar.
 - **Eşik kontrolü:** düzenlemesiz modelin düşünme sonrası Δ'sı için eşik val'de seçilir, test'e uygulanır. LoRA'nın denge doğruluğu bununla da kıyaslanır.
 - Defter: `notebooks/08_lora_tam_test.ipynb`. Sonuç ne olursa olsun yazılacak.
+
+## 26 Aralık: Tam LoRA testinin sonucu
+
+178 termal kırpma (91 drone'lu, 87 drone'suz, 10 çekim), 512 token, modelin kendi yazdığı karar. Hesap: `scripts/16_lora_tam_test.py`. Veri ve düşünce metinleri: `docs/veri/lora_tam_test/`.
+
+![Tam LoRA testi](figures/10_lora_tam_test.png)
+
+| | Drone'lu doğru | Drone'suz doğru | Denge | Karar yok | Ort. token | Düşünmeden drone'lu / drone'suz |
+|---|---|---|---|---|---|---|
+| düzenlemesiz | 40/91 | 83/87 | 0.697 | 21 | 202 | 5 / 87 |
+| LoRA 17–23 (tohum 0 / 1 / 2) | 47 / 53 / 53 | 81 / 81 / 84 | 0.724 / 0.757 / 0.774 | 21 / 14 / 11 | 192 / 169 / 176 | 51, 79, 81 / 86, 82, 82 |
+| **LoRA 8–14** (tohum 0 / 1 / 2) | **83 / 86 / 85** | 76 / 75 / 76 | **0.893 / 0.904 / 0.904** | 8 / 3 / 4 | 148 / 121 / 119 | 79, 80, 82 / 87, 85, 84 |
+| yalnız eşik, düşünerek (−14.29) | 67 | 78 | 0.816 | | | |
+| yalnız eşik, düşünmeden (−5.08) | 80 | 82 | 0.911 | | | |
+
+- **Ana ölçüt sağlandı.** LoRA 8–14 üç tohumda 43, 46 ve 45 drone'lu kırpmayı düzeltti, hiçbirini bozmadı (p < 10⁻¹²). Çekim düzeyinde 10 çekimin 9'u iyileşti, kötüleşen yok (p = 0.004).
+- **Bedeli var:** drone'suz doğruluk 83'ten 75–76'ya indi (p = 0.039 / 0.008 / 0.016; çekim düzeyinde p = 0.031). Yanlış alarmlarda model bulanık şekli drone'a yoruyor.
+- **Yer önemli:** 8–14, aynı tohumdaki 17–23'ten 0.13–0.17 daha iyi denge verdi; çekim bootstrap aralıkları üç tohumda da sıfırın üstünde.
+- **17–23'ün kazancı düşünmeye dayanmıyor:** tohum 1 ve 2'de düşünmeden 79 ve 81 drone buluyor, düşününce 53'e düşüyor. Tohum 0 düşünmeden de zayıf (51 → 47). 8–14'te böyle bir kayıp yok (79–82 → 83–86).
+- **Daha kısa düşünüyor:** ortalama 202 tokendan 119–148'e.
+- **Eşik kontrolü (planlanan, düşünerek):** LoRA 8–14 0.08–0.09 önde; %95 aralığı iki tohumda sıfırın hemen üstünde, birinde sıfırı içeriyor. Fark olası, kesin değil.
+- **Eşik kontrolü (ek, plan dışı; düşünmeden):** 0.911 ile LoRA 8–14 + düşünme kadar iyi, daha az yanlış alarmla. LoRA 8–14'ün kendisi de düşünmeden biraz daha iyi (0.928–0.934). Yani LoRA düşünen modeli onarıyor, ama bu görevde düşünmenin kendisi bir kazanç getirmiyor.
+- Eşik kuralı `12_esik_kiyas.py` ile aynı (orta noktalar). İlk hesapta gözlenen değerler aday alınmıştı; düşünmeden 0.905, düşünerek aynı 0.816 çıkmıştı, sonuç değişmiyor.
+- Sınır: test bölmesi LoRA için daha önce de (düşünmeden ve 60 kırpmada düşünerek) ölçülmüştü; tek veri seti, 10 çekim.

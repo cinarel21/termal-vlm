@@ -1,0 +1,28 @@
+{
+  "split": "test",
+  "n": 178,
+  "n_pos": 91,
+  "prompt": "free",
+  "dtype": "fp16",
+  "conditions": {
+    "base": {
+      "mean_delta_pos": 1.6138392857142858,
+      "mean_delta_neg": -5.7051005747126435,
+      "tpr": 0.8681318681318682,
+      "tnr": 1.0,
+      "bal_acc": 0.9340659340659341,
+      "auroc": 0.9826954654540861,
+      "best_thr": -1.28125,
+      "bal_acc_best_thr": 0.938297334849059,
+      "n_matrices": 0,
+      "layers": [],
+      "removed_rank_frac": 0.0,
+      "text_nll": 2.8396142827402246,
+      "seconds": 1606.1,
+      "think_mean_delta": 6.604052197802198,
+      "think_yes_rate": 0.9120879120879121,
+      "think_mean_len": 154.53846153846155,
+      "think_mean_delta_neg": -15.91900143678161
+    }
+  }
+}
