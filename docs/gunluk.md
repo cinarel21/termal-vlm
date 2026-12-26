@@ -47,3 +47,8 @@
 - Ayar sabitlendi (10. katman, 0.2) ve test planı koşudan önce `sonuclar.md`'ye yazıldı. Sırada: test bölmesinde tek koşu (`notebooks/06_test_t2r.ipynb`).
 - Test koşusu tamamlandı: termal→RGB 50/91, müdahalesiz 40/91 (p = 0.087), ölçüt sağlanmadı. Bir rastgele yön 52/91 verdi, yani etki yöne özgü değil. Val'deki yorum geri çekildi.
 - Sırada: 16 rastgele yönle itmelere duyarlılık dağılımı (`notebooks/07_rastgele_dagilim.ipynb`).
+
+## 2026-12-26
+- 19 rastgele yönün dağılımı çıkarıldı: 23–57/91, ortalama 37. Termal→RGB (50) şanstan ayırt edilemiyor (sıra p = 0.15).
+- LoRA'nın düşünme testinde kararın zorla okunduğu ve 60 kırpmanın 4 çekimden geldiği belgelere yazıldı.
+- Tam LoRA testi planlandı (`notebooks/08_lora_tam_test.ipynb`): tüm test videoları, 512 token, modelin kendi kararı.

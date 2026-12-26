@@ -409,3 +409,34 @@ Aynı 127 kırpma, aynı düzen (`docs/veri/t2r_kontrol/`). p: müdahalesize kar
   Bu kararsızlık içinde termal→RGB'nin katkısı ayırt edilemiyor.
 - Ayar test'e bakılarak değiştirilmeyecek. Eğitimsiz müdahalelerin hiçbirinin termali güvenilir biçimde iyileştirdiği gösterilemedi; LoRA 8–14 sonucu bundan etkilenmiyor.
 - **Keşif amaçlı ek koşu** (`notebooks/07_rastgele_dagilim.ipynb`): 16 rastgele yön daha (tohum 5–20). Amaç termal→RGB'nin rastgele yönler arasındaki sırasını görmek; yukarıdaki test kararını değiştirmez.
+
+## 26 Aralık: rastgele yönlerin dağılımı (keşif)
+
+Test kırpmalarında, 10. katman ve 0.2 dozda toplam 19 rastgele yön (tohum 2–20). Veri: `docs/veri/rastgele_yon/`, `docs/veri/test_t2r/`; hesap: `scripts/15_rastgele_dagilim.py`.
+
+![Rastgele yönler](figures/09_rastgele_yonler.png)
+
+- Bulunan drone 23 ile 57/91 arasında; ortalama 37.2, ortanca 35 (müdahalesiz 40, termal→RGB 50).
+- 19 yönün 2'si en az termal→RGB kadar iyi: sıra p = (2+1)/(19+1) = 0.15. Ortalama bir rastgele yönden iyi görünüyor, ama şanstan ayırt edilemiyor.
+- En iyi rastgele yön (tohum 20, 57/91) 19 denemenin en iyisi olduğu ve test'te seçildiği için bir yöntem olarak sunulmaz.
+- Yöntem dersi: yönlendirme deneylerinde bir iki rastgele kontrol yetmiyor.
+
+## 26 Aralık: LoRA sonucunun sınırı ve tam test planı
+
+Düşünme açıkken verilen LoRA sayıları (8–14: 23–26/30) 128 token sonra **zorla okunan** karardı. Aynı koşularda modelin **kendi yazdığı** karar, 30 drone'lu kırpmada:
+
+| | EVET | HAYIR | 128 tokende karar yazmadı |
+|---|---|---|---|
+| düzenlemesiz | 0 | 6 | 24 |
+| LoRA 8–14 (tohum 0 / 1 / 2) | 6 / 17 / 17 | 3 / 3 / 3 | 21 / 10 / 10 |
+| LoRA 17–23 (tohum 0 / 1 / 2) | 1 / 0 / 1 | 7 / 8 / 8 | 22 / 22 / 21 |
+
+Yön aynı, ama çoğu çıktı yarım kalmış. Ayrıca bu 60 kırpma yalnız 4 çekimden geliyor. Bu yüzden tam test koşuluyor.
+
+**Plan (koşudan önce yazıldı):**
+- Test'in bütün videoları (video başına bir drone'lu, varsa bir drone'suz kırpma), 512 token, 3 tohum, LoRA 8–14 ve 17–23. Eğitim ayarları aynı (rank 8, 300 adım, 1e-4).
+- **Ana ölçüt:** modelin kendi yazdığı karar; yazılmayan karar yanlış sayılır. LoRA 8–14, düzenlemesiz modele karşı drone'lularda iki yönlü işaret testi.
+  Üç tohumun üçünde de p < 0.05 ise doğrulanmış sayılır.
+- **İkincil:** drone'suz doğruluk, 8–14'e karşı 17–23, çekim düzeyinde test, zorla okunan karar.
+- **Eşik kontrolü:** düzenlemesiz modelin düşünme sonrası Δ'sı için eşik val'de seçilir, test'e uygulanır. LoRA'nın denge doğruluğu bununla da kıyaslanır.
+- Defter: `notebooks/08_lora_tam_test.ipynb`. Sonuç ne olursa olsun yazılacak.

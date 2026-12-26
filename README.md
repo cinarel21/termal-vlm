@@ -15,8 +15,8 @@ Görsel dil modelleri (VLM) bir görüntüye bakıp adım adım düşünerek kar
 
 - **Düşünmek termalde az işe yarıyor.** 512 token düşününce bulunan drone oranı renkli görüntüde %32'den %81'e, termalde %3'ten %29'a çıkıyor.
 - **Görsel bilgi 10–16. katmanlar arasında aktarılıyor.** Sonrasında görüntü tokenlarını değiştirmek kararı etkilemiyor.
-- **Müdahalenin yeri önemli.** Düşünme açıkken 8–14. katmanlara küçük bir LoRA bulunan drone sayısını 3/30'dan 23–26/30'a çıkarıyor; 17–23. katmanlarda 9–14/30.
-- **Eğitimsiz müdahale doğrulanmadı.** 10. katmanda termal→RGB kaydırma val'de umut verdi (39 → 51/67), ama önceden sabitlenen test koşusunda ölçütü geçemedi (40 → 50/91, p = 0.087) ve bir rastgele yön de aynısını yaptı (52/91).
+- **Müdahalenin yeri önemli.** Düşünme açıkken 8–14. katmanlara küçük bir LoRA bulunan drone sayısını 3/30'dan 23–26/30'a çıkarıyor; 17–23. katmanlarda 9–14/30. (128 token sonra zorla okunan karar; modelin kendi yazdığı kararla tam test sırada.)
+- **Eğitimsiz müdahale doğrulanmadı.** 10. katmanda termal→RGB kaydırma val'de umut verdi (39 → 51/67), ama önceden sabitlenen test koşusunda ölçütü geçemedi (40 → 50/91, p = 0.087) ve denenen 19 rastgele yönün 2'si en az onun kadar iyi çıktı.
 
 Örneklemler küçük; ayrıntılar, sınırlar ve ham veri: [docs/sonuclar.md](docs/sonuclar.md).
 
@@ -56,6 +56,7 @@ scripts/
   12_esik_kiyas.py         kıyas çizgisi: yalnız eşik ayarı
   13_mekanizma_ozet.py     mekanizma koşusunun özet verisi ve şekli
   14_mudahale_kiyas.py     müdahaleleri aynı kırpmalarda karşılaştırma (işaret testi)
+  15_rastgele_dagilim.py   rastgele yönlerin dağılımı ve şekli
 notebooks/
   01_ilk_veriler.ipynb     Kaggle: veri incelemesi + ilk deneme + şekiller
   02_mudahale.ipynb        gözlük + düşünme açıkken LoRA
@@ -64,6 +65,7 @@ notebooks/
   05_t2r_kontrol.ipynb     termal→RGB kontrolleri: rastgele yön, ters yön, doz
   06_test_t2r.ipynb        sabit ayarla test bölmesinde tek koşu
   07_rastgele_dagilim.ipynb  rastgele itmelere duyarlılık dağılımı
+  08_lora_tam_test.ipynb   LoRA: bütün test videoları, modelin kendi kararı
 tests/                     modelden bağımsız birim testleri (CPU)
 docs/                      sunum, rapor taslağı, literatür, Kaggle rehberi, günlük
 ```
