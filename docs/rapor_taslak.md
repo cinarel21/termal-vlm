@@ -107,7 +107,10 @@ Katmanı yalnız train içinde seçilen doğrusal probe, ortalama 7 düşünme t
 
 Hedefli LoRA (rank 8, 300 adım, 3 tohum) test bölmesindeki 178 kırpmada, 512 token düşünme ve modelin kendi yazdığı kararla ölçüldü; ölçüt koşudan önce kaydedildi. 8–14. katmanlara uygulandığında bulunan drone 40/91'den 83, 86 ve 85/91'e çıktı; hiçbir drone'lu kırpma bozulmadı (p < 10⁻¹²; çekim düzeyinde 9/10 iyileşme, p = 0.004). Drone'suz doğruluk ise 83/87'den 75–76/87'ye indi (çekim düzeyinde p = 0.031). 17–23. katmanlarda sonuç 47–53/91'de kaldı. Ortalama düşünce uzunluğu 202 tokendan 8–14'te 119–148'e indi. `[Şekil: 10_lora_tam_test]`
 
-### 5.7 Tartışma
+### 5.7 Yalnız görsel modellerle kıyas
+Hatanın görmede mi yoksa dil kısmında mı olduğunu ayırmak için aynı kırpmalar dil modeli olmayan modellerle sınandı. Qwen3-VL'in kendi görsel kodlayıcısının çıktısına eklenen doğrusal sınıflandırıcı 0.961 denge doğruluğu verdi (87/91 drone'lu, 84/87 drone'suz). CLIP 0.955, ince ayarlı ResNet-18 0.906–0.928, DINOv2 0.894, yalnız parlaklık istatistikleri 0.729 verdi. Aynı modelin düşünerek yazdığı cevap 0.697, LoRA 8–14 ile 0.893–0.904'tür. `[Şekil: 11_gorsel_model]` Drone bilgisi dil modeline giriyor, fakat yazılan karara tam taşınmıyor; LoRA 8–14 açığın çoğunu kapatıyor. Sınıflandırıcılar etiketle eğitildiğinden düzenlemesiz modelle kıyas eşit koşulda değildir ve farkın bir kısmı karar eşiğindeki kaymadır.
+
+### 5.8 Tartışma
 **Neden 8–14?** Yamalama deneyinde görüntü tokenlarının etkisi 10–16. katmanlar arasında sönüyor. 17–23'e uygulanan LoRA, düşünmeden verilen kararı iki tohumda düzeltiyor (79 ve 81/91), fakat model düşününce kazancın çoğu kayboluyor (53/91). 8–14'teki düzeltme düşünceye dayanıyor (79–82 → 83–86/91). Bu, hatanın kararın okunduğu yerde değil, görsel bilginin aktarıldığı yerde olduğu yorumuyla uyumludur; doğrudan kanıtı değildir.
 
 **Düşünmek gerekli mi?** Bu görevde kazanç gösterilemedi. Düzenlemesiz modelde düşünmeden yalnız eşik ayarı 0.911 denge doğruluğu verdi; LoRA 8–14 düşünerek 0.893–0.904, düşünmeden 0.928–0.934. Düşünen model için seçilen eşik ise 0.816'da kaldı. LoRA'nın katkısı, düşünme açık kalacaksa kararı onarması ve düşünceyi kısaltmasıdır.
@@ -116,7 +119,7 @@ Hedefli LoRA (rank 8, 300 adım, 3 tohum) test bölmesindeki 178 kırpmada, 512 
 
 **Eğitimsiz müdahaleler.** Hiçbiri doğrulanmadı. 19 rastgele yönün geniş dağılımı, tek bir rastgele kontrolle yapılan yönlendirme iddialarının yanıltıcı olabileceğini gösteriyor.
 
-### 5.8 Sınırlar
+### 5.9 Sınırlar
 Küçük örneklem, aynı videodan birden çok kare, tek model ve tek veri seti. Görev tam kare tespit değil, kırpma üzerinde var/yok sorusudur. Test bölmesi 10 çekimden oluşur ve LoRA için daha önce de ölçülmüştür.
 
 ## 6. 2. aşama planı

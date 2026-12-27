@@ -478,3 +478,28 @@ Yön aynı, ama çoğu çıktı yarım kalmış. Ayrıca bu 60 kırpma yalnız 4
 - Seçim kuralı: 3 tohumun ortalama denge doğruluğu en yüksek aday; eşitlikte yanlış alarmı az olan. Seçilen aday 1.0 değilse test'te bir kez koşulur. Başarı ölçütü: denge doğruluğu, aynı tohumdaki 1.0'dan üç tohumun üçünde de yüksek.
 - Katman taraması: 0–6, 12–18, 17–23, 21–27 (2 tohum), 8–14 ile kıyas. Betimseldir, seçimde kullanılmaz.
 - Yan etki: termalde eğitilen LoRA 8–14 renkli kırpmalarda modeli bozuyor mu?
+
+## 27 Aralık: Yalnız görsel modellerin sonucu
+
+Aynı 178 termal test kırpması. Betikler: `17_gorsel_model.py`, `18_gorsel_kiyas.py`; veri: `docs/veri/gorsel_model/`.
+
+![Görsel modeller](figures/11_gorsel_model.png)
+
+| | Drone'lu (91) | Drone'suz (87) | Denge | AUROC |
+|---|---|---|---|---|
+| Qwen3-VL, düşünerek (düzenlemesiz) | 40 | 83 | 0.697 | |
+| Qwen3-VL + LoRA 8–14, düşünerek (3 tohum) | 83 / 86 / 85 | 76 / 75 / 76 | 0.893–0.904 | |
+| **Qwen3-VL'in görsel kodlayıcısı + doğrusal sınıflandırıcı** | **87** | **84** | **0.961** | 0.988 |
+| CLIP + doğrusal sınıflandırıcı | 86 | 84 | 0.955 | 0.991 |
+| ResNet-18, ince ayar (3 tohum) | 81 / 79 / 76 | 84 / 85 / 85 | 0.906–0.928 | 0.982–0.986 |
+| DINOv2 + doğrusal sınıflandırıcı | 79 | 80 | 0.894 | 0.969 |
+| CLIP, eğitimsiz (sıfır atış) | 87 | 58 | 0.811 | 0.949 |
+| yalnız parlaklık | 71 | 59 | 0.729 | 0.804 |
+
+- **Önceden yazılan kurala göre (≥ 0.90): drone bilgisi gözden dil modeline giriyor; hata sonrasında.** Aynı ağırlıklı göz 0.961 ayırırken modelin düşünerek yazdığı cevap 0.697'de kalıyor.
+- **LoRA açığın çoğunu kapatıyor, hepsini değil.** Gözün üstünlüğü LoRA 8–14'e karşı 0.057–0.068; çekim bootstrap %95 aralıkları üç tohumda da sıfırın üstünde.
+- **Yalnız parlaklık yetmiyor** (0.729): görev sıcak leke aramaktan ibaret değil.
+- **Renklide eğitip termalde sınama:** Qwen gözü 0.933, CLIP 0.938, DINOv2 0.882, ResNet-18 0.789–0.906. Donuk göz temsilleri termale iyi taşınıyor.
+- Renkli test kırpmalarında (180) renklide eğitilen sınıflandırıcılar 0.90–0.94.
+- **Sınırlar:** Görsel sınıflandırıcılar etiketle eğitildi, düzenlemesiz VLM eğitilmedi; 0.961 ile 0.697 farkının bir kısmı eşik/karar kaymasıdır (yalnız eşik ayarı düşünmeden 0.911 vermişti). Qwen gözünde seçilen C=1.0 denenen aralığın ucundaydı. Tek veri seti, 10 çekim.
+- Uygulama açısından: yalnız drone var/yok sorusu için küçük bir görsel model yeterli ve daha ucuz. VLM'in burada incelenme nedeni düşünme sürecini anlamak.
