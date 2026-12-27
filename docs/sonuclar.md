@@ -464,3 +464,17 @@ Yön aynı, ama çoğu çıktı yarım kalmış. Ayrıca bu 60 kırpma yalnız 4
 - **Eşik kontrolü (ek, plan dışı; düşünmeden):** 0.911 ile LoRA 8–14 + düşünme kadar iyi, daha az yanlış alarmla. LoRA 8–14'ün kendisi de düşünmeden biraz daha iyi (0.928–0.934). Yani LoRA düşünen modeli onarıyor, ama bu görevde düşünmenin kendisi bir kazanç getirmiyor.
 - Eşik kuralı `12_esik_kiyas.py` ile aynı (orta noktalar). İlk hesapta gözlenen değerler aday alınmıştı; düşünmeden 0.905, düşünerek aynı 0.816 çıkmıştı, sonuç değişmiyor.
 - Sınır: test bölmesi LoRA için daha önce de (düşünmeden ve 60 kırpmada düşünerek) ölçülmüştü; tek veri seti, 10 çekim.
+
+## 27 Aralık: İki yeni deneyin planı (koşudan önce yazıldı)
+
+**A. Yalnız görsel modeller** (`scripts/17_gorsel_model.py`, `notebooks/09_gorsel_model.ipynb`). Soru: termaldeki hata görmede mi, dil/düşünme kısmında mı?
+- Modeller: parlaklık istatistikleri (görev ne kadar kolay kontrolü), donuk DINOv2, donuk CLIP, CLIP sıfır atış, Qwen3-VL'in kendi görsel kodlayıcısı, ince ayarlı ResNet-18 (3 tohum).
+- LoRA ile aynı train kırpmaları (video başına 2 kare); düzenlileştirme ve devir val'de seçilir; test'te aynı 178 kırpma, eşik sabit.
+- Yorum kuralı: Qwen'in görsel kodlayıcısı üzerindeki doğrusal sınıflandırıcı termalde ≥ 0.90 denge verirse "bilgi gözden dil modeline giriyor, hata sonrasında" denir; < 0.80 ise "görme de zayıf"; arası belirsiz.
+- Etiketle eğitilen görsel modeller ile düzenlemesiz VLM eşit koşulda değildir; adil kıyas LoRA'lı VLM'dir. Ek olarak renklide eğitip termalde sınama raporlanır.
+
+**B. LoRA 8–14'ün yanlış alarmını azaltma** (`notebooks/10_lora_iyilestirme.ipynb`). Yalnız val (67 drone'lu, 62 drone'suz), modelin kendi yazdığı karar, 512 token, 3 tohum.
+- Adaylar: LoRA çarpanı 0.25 / 0.5 / 0.75 / 1.0 ve drone'suz örneklere 3 kat kayıp ağırlığı.
+- Seçim kuralı: 3 tohumun ortalama denge doğruluğu en yüksek aday; eşitlikte yanlış alarmı az olan. Seçilen aday 1.0 değilse test'te bir kez koşulur. Başarı ölçütü: denge doğruluğu, aynı tohumdaki 1.0'dan üç tohumun üçünde de yüksek.
+- Katman taraması: 0–6, 12–18, 17–23, 21–27 (2 tohum), 8–14 ile kıyas. Betimseldir, seçimde kullanılmaz.
+- Yan etki: termalde eğitilen LoRA 8–14 renkli kırpmalarda modeli bozuyor mu?

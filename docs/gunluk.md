@@ -54,3 +54,7 @@
 - Tam LoRA testi planlandı (`notebooks/08_lora_tam_test.ipynb`): tüm test videoları, 512 token, modelin kendi kararı.
 - Tam LoRA testi tamamlandı, ölçüt sağlandı: LoRA 8–14 ile bulunan drone 40/91 → 83–86/91 (3 tohum). Drone'suz doğruluk 83/87 → 75–76/87. 17–23'te 47–53/91.
 - Düşünmeden yalnız eşik ayarı da benzer denge doğruluğu veriyor (0.911); bu görevde düşünmenin kazancı gösterilemedi. Raporun bulgu ve tartışma bölümleri yazıldı.
+
+## 2026-12-27
+- Yalnız görsel modellerle kıyas eklendi (`scripts/17_gorsel_model.py`): hata görmede mi, dil kısmında mı?
+- LoRA'nın yanlış alarmını azaltma denemesi planlandı: çarpan, drone'suz ağırlığı, katman taraması, renkli görüntü kontrolü. Planlar koşudan önce `sonuclar.md`'de.

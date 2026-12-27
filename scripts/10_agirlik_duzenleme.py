@@ -54,6 +54,7 @@ ap.add_argument("--think-budget", type=int, default=128)
 ap.add_argument("--think-neg", action="store_true", help="düşünme kontrolüne ilk N drone'suz kırpmayı da ekle")
 ap.add_argument("--adapter", default="",
                 help="LoRA adaptör klasörü (11_lora_hedefli.py çıktısı); yalnız 'base' koşuluyla, adaptörlü modeli ölçer")
+ap.add_argument("--adapter-scale", type=float, default=1.0, help="LoRA etkisinin çarpanı (1 = eğitildiği gibi)")
 ap.add_argument("--boot", type=int, default=2000)
 ap.add_argument("--out", default="runs/agirlik")
 args = ap.parse_args()
@@ -95,7 +96,13 @@ layers = V.decoder_layers(vlm)  # adaptörden önce: PeftModel sarmalayıcısın
 if args.adapter:
     from peft import PeftModel
     vlm.model = PeftModel.from_pretrained(vlm.model, args.adapter).eval()  # adaptör fp32, gövde bf16
-    print(f"adaptör yüklendi: {args.adapter}", flush=True)
+    n_scaled = 0
+    for m in vlm.model.modules():
+        if isinstance(getattr(m, "scaling", None), dict):
+            for k in m.scaling:
+                m.scaling[k] *= args.adapter_scale
+                n_scaled += 1
+    print(f"adaptör yüklendi: {args.adapter} (çarpan {args.adapter_scale}, {n_scaled} matris)", flush=True)
 details = None
 if args.ww_csv:
     import pandas as pd

@@ -45,6 +45,7 @@ ap.add_argument("--prompt", choices=["free", "thermal"], default="free")
 ap.add_argument("--dtype", choices=["bf16", "fp16", "fp32"], default="bf16")
 ap.add_argument("--device", default="cpu")
 ap.add_argument("--threads", type=int, default=0)
+ap.add_argument("--neg-weight", type=float, default=1.0, help="drone'suz örneklerin kayıp ağırlığı")
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--out", default="runs/lora")
 args = ap.parse_args()
@@ -158,6 +159,8 @@ for step in range(1, args.steps + 1):
     r = random.choice(pos if step % 2 else neg)  # dengeli: sırayla drone'lu / drone'suz
     two = yes_no_logits(r)
     loss = torch.nn.functional.cross_entropy(two.unsqueeze(0), torch.tensor([int(r["label"])], device=two.device))
+    if r["label"] == "0":
+        loss = loss * args.neg_weight
     opt.zero_grad()
     loss.backward()
     opt.step()
@@ -173,7 +176,7 @@ train_sec = round(time.time() - t0, 1)
 model.eval()
 evals = {sp: dict(evaluate(rows, sp), n=len(rows)) for sp, rows in eval_sets.items()}
 res = {"layers": layer_ids, "group": args.group, "rank": args.rank, "steps": args.steps,
-       "lr": args.lr, "seed": args.seed, "trainable_params": n_train, "train_n": len(train_rows),
+       "lr": args.lr, "neg_weight": args.neg_weight, "seed": args.seed, "trainable_params": n_train, "train_n": len(train_rows),
        "loss_curve": log, "eval": evals, "text_nll": WT.text_nll(model, vlm.tok),
        "train_seconds": train_sec, "seconds": round(time.time() - t0, 1)}
 json.dump(res, open(out / "lora_result.json", "w", encoding="utf-8"), indent=1)

@@ -62,6 +62,7 @@ scripts/
   14_mudahale_kiyas.py     müdahaleleri aynı kırpmalarda karşılaştırma (işaret testi)
   15_rastgele_dagilim.py   rastgele yönlerin dağılımı ve şekli
   16_lora_tam_test.py      tam LoRA testinin kıyasları ve şekli
+  17_gorsel_model.py       yalnız görsel modeller: DINOv2, CLIP, ResNet, Qwen'in gözü
 notebooks/
   01_ilk_veriler.ipynb     Kaggle: veri incelemesi + ilk deneme + şekiller
   02_mudahale.ipynb        gözlük + düşünme açıkken LoRA
@@ -71,6 +72,8 @@ notebooks/
   06_test_t2r.ipynb        sabit ayarla test bölmesinde tek koşu
   07_rastgele_dagilim.ipynb  rastgele itmelere duyarlılık dağılımı
   08_lora_tam_test.ipynb   LoRA: bütün test videoları, modelin kendi kararı
+  09_gorsel_model.ipynb    dil modeli olmayan görsel modeller
+  10_lora_iyilestirme.ipynb  LoRA dozu, katman taraması, renkli görüntü kontrolü
 tests/                     modelden bağımsız birim testleri (CPU)
 docs/                      sunum, rapor taslağı, literatür, Kaggle rehberi, günlük
 ```
