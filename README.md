@@ -16,6 +16,7 @@ Görsel dil modelleri (VLM) bir görüntüye bakıp adım adım düşünerek kar
 - **Düşünmek termalde az işe yarıyor.** 512 token düşününce bulunan drone oranı renkli görüntüde %32'den %81'e, termalde %3'ten %29'a çıkıyor.
 - **Görsel bilgi 10–16. katmanlar arasında aktarılıyor.** Sonrasında görüntü tokenlarını değiştirmek kararı etkilemiyor.
 - **Müdahalenin yeri önemli.** Düşünerek karar veren modelde 8–14. katmanlara küçük bir LoRA, bulunan drone sayısını 40/91'den 83–86/91'e çıkarıyor (3 tohum, ölçüt koşudan önce yazıldı); 17–23. katmanlarda 47–53/91. Bedeli yanlış alarm: drone'suz doğruluk 83/87'den 75–76/87'ye iniyor.
+- **Tek bir vektör LoRA'ya çok yaklaşıyor.** 10. katmana eklenen 2.048 sayılık öğrenilmiş vektör, bulunan drone sayısını üç tohumda da 40/91'den 84/91'e çıkarıyor (denge 0.88; LoRA 0.89–0.90, yaklaşık bin kat fazla parametreyle). Hata büyük ölçüde tek yönlü bir kayma gibi davranıyor.
 - **Göz görüyor, düşünen kısım kaybediyor.** Modelin kendi görsel kodlayıcısına eklenen basit bir sınıflandırıcı aynı termal görüntülerde 0.96 denge doğruluğu veriyor; modelin düşünerek yazdığı cevap 0.70, LoRA 8–14 ile 0.89–0.90. ([şekil](docs/figures/11_gorsel_model.png))
 - **Düşünmek yine de şart değil.** Hiç düşünmeden yalnız karar eşiğini ayarlamak da benzer denge doğruluğu veriyor (0.91'e karşı 0.89–0.90).
 
@@ -76,6 +77,7 @@ notebooks/
   08_lora_tam_test.ipynb   LoRA: bütün test videoları, modelin kendi kararı
   09_gorsel_model.ipynb    dil modeli olmayan görsel modeller
   10_lora_iyilestirme.ipynb  LoRA dozu, katman taraması, renkli görüntü kontrolü
+  11_yeni_yontemler.ipynb düşünce eğitimi, tek vektör, kontrast
   12_neg3_test.ipynb      seçilen LoRA ayarının test koşusu
 tests/                     modelden bağımsız birim testleri (CPU)
 docs/                      sunum, rapor taslağı, literatür, Kaggle rehberi, günlük

@@ -1,0 +1,126 @@
+{
+ "secilen": "yon10",
+ "tablo": {
+  "dusunce": [
+   {
+    "drone": 49,
+    "n_drone": 67,
+    "bos": 59,
+    "n_bos": 62,
+    "denge": 0.8414780934039481,
+    "yanlis_alarm": 2,
+    "karar_yok": 8,
+    "token": 168.45736434108528
+   },
+   {
+    "drone": 41,
+    "n_drone": 67,
+    "bos": 61,
+    "n_bos": 62,
+    "denge": 0.7979056331246991,
+    "yanlis_alarm": 1,
+    "karar_yok": 11,
+    "token": 172.86046511627907
+   },
+   {
+    "drone": 40,
+    "n_drone": 67,
+    "bos": 60,
+    "n_bos": 62,
+    "denge": 0.7823784304285026,
+    "yanlis_alarm": 2,
+    "karar_yok": 15,
+    "token": 183.54263565891472
+   }
+  ],
+  "yon10": [
+   {
+    "drone": 63,
+    "n_drone": 67,
+    "bos": 48,
+    "n_bos": 62,
+    "denge": 0.8572460279248917,
+    "yanlis_alarm": 10,
+    "karar_yok": 5,
+    "token": 134.10852713178295
+   },
+   {
+    "drone": 64,
+    "n_drone": 67,
+    "bos": 52,
+    "n_bos": 62,
+    "denge": 0.8969667790081849,
+    "yanlis_alarm": 7,
+    "karar_yok": 3,
+    "token": 131.5503875968992
+   },
+   {
+    "drone": 65,
+    "n_drone": 67,
+    "bos": 52,
+    "n_bos": 62,
+    "denge": 0.9044294655753491,
+    "yanlis_alarm": 9,
+    "karar_yok": 1,
+    "token": 121.01550387596899
+   }
+  ],
+  "yon20": [
+   {
+    "drone": 44,
+    "n_drone": 67,
+    "bos": 60,
+    "n_bos": 62,
+    "denge": 0.8122291766971594,
+    "yanlis_alarm": 0,
+    "karar_yok": 16,
+    "token": 201.50387596899225
+   },
+   {
+    "drone": 51,
+    "n_drone": 67,
+    "bos": 60,
+    "n_bos": 62,
+    "denge": 0.8644679826673086,
+    "yanlis_alarm": 2,
+    "karar_yok": 8,
+    "token": 188.75193798449612
+   },
+   {
+    "drone": 45,
+    "n_drone": 67,
+    "bos": 61,
+    "n_bos": 62,
+    "denge": 0.8277563793933558,
+    "yanlis_alarm": 0,
+    "karar_yok": 9,
+    "token": 180.34883720930233
+   }
+  ],
+  "clahe": [
+   {
+    "drone": 37,
+    "n_drone": 67,
+    "bos": 61,
+    "n_bos": 62,
+    "denge": 0.7680548868560424,
+    "yanlis_alarm": 0,
+    "karar_yok": 19,
+    "token": 209.56589147286823
+   }
+  ],
+  "auto": [
+   {
+    "drone": 35,
+    "n_drone": 67,
+    "bos": 59,
+    "n_bos": 62,
+    "denge": 0.7370004814636495,
+    "yanlis_alarm": 2,
+    "karar_yok": 18,
+    "token": 220.2093023255814
+   }
+  ]
+ },
+ "eksik": []
+}

@@ -107,6 +107,8 @@ Katmanı yalnız train içinde seçilen doğrusal probe, ortalama 7 düşünme t
 
 Hedefli LoRA (rank 8, 300 adım, 3 tohum) test bölmesindeki 178 kırpmada, 512 token düşünme ve modelin kendi yazdığı kararla ölçüldü; ölçüt koşudan önce kaydedildi. 8–14. katmanlara uygulandığında bulunan drone 40/91'den 83, 86 ve 85/91'e çıktı; hiçbir drone'lu kırpma bozulmadı (p < 10⁻¹²; çekim düzeyinde 9/10 iyileşme, p = 0.004). Drone'suz doğruluk ise 83/87'den 75–76/87'ye indi (çekim düzeyinde p = 0.031). 17–23. katmanlarda sonuç 47–53/91'de kaldı. Ortalama düşünce uzunluğu 202 tokendan 8–14'te 119–148'e indi. `[Şekil: 10_lora_tam_test]`
 
+LoRA dışında üç yol daha sınandı: modelin kendi doğru düşünceleriyle eğitim, tek bir öğrenilmiş vektör ve eğitimsiz kontrast artırma. Val'de seçilen aday, 10. katmanın çıkışına eklenen 2.048 sayılık vektördü. Test'te üç tohumda da 84/91 drone buldu (düzenlemesiz 40; düzelen 44, bozulan 0; p < 10⁻¹²), drone'suz doğruluk 72–73/87'ye indi. Denge doğruluğu 0.875–0.881; LoRA 8–14'ün (0.893–0.904) biraz altında. LoRA yaklaşık bin kat fazla parametre kullandığından, kazancın büyük kısmının tek bir yöne sığdığı söylenebilir.
+
 ### 5.7 Yalnız görsel modellerle kıyas
 Hatanın görmede mi yoksa dil kısmında mı olduğunu ayırmak için aynı kırpmalar dil modeli olmayan modellerle sınandı. Qwen3-VL'in kendi görsel kodlayıcısının çıktısına eklenen doğrusal sınıflandırıcı 0.961 denge doğruluğu verdi (87/91 drone'lu, 84/87 drone'suz). CLIP 0.955, ince ayarlı ResNet-18 0.906–0.928, DINOv2 0.894, yalnız parlaklık istatistikleri 0.729 verdi. Aynı modelin düşünerek yazdığı cevap 0.697, LoRA 8–14 ile 0.893–0.904'tür. `[Şekil: 11_gorsel_model]` Drone bilgisi dil modeline giriyor, fakat yazılan karara tam taşınmıyor; LoRA 8–14 açığın çoğunu kapatıyor. Sınıflandırıcılar etiketle eğitildiğinden düzenlemesiz modelle kıyas eşit koşulda değildir ve farkın bir kısmı karar eşiğindeki kaymadır.
 
@@ -115,7 +117,7 @@ Hatanın görmede mi yoksa dil kısmında mı olduğunu ayırmak için aynı kı
 
 **Düşünmek gerekli mi?** Bu görevde kazanç gösterilemedi. Düzenlemesiz modelde düşünmeden yalnız eşik ayarı 0.911 denge doğruluğu verdi; LoRA 8–14 düşünerek 0.893–0.904, düşünmeden 0.928–0.934. Düşünen model için seçilen eşik ise 0.816'da kaldı. LoRA'nın katkısı, düşünme açık kalacaksa kararı onarması ve düşünceyi kısaltmasıdır.
 
-**Duyarlılık ve yanlış alarm.** LoRA modeli YES yönüne de itiyor: drone'suz bulanık kırpmaların bir kısmında model şekli drone'a yoruyor. Kazanç (43–46 kırpma) kayıptan (7–8 kırpma) büyüktür, ama yanlış alarmın pahalı olduğu bir uygulamada bu bedel önemlidir. Bedeli azaltmak için LoRA çarpanı ve drone'suz örneklerin kayıp ağırlığı değiştirildi. Val'de seçilen ayar (ağırlık 3, denge 0.923'e karşı 0.906) test'te doğrulanmadı: 0.855 / 0.910 / 0.904, ağırlıksız LoRA'da 0.893 / 0.904 / 0.904.
+**Duyarlılık ve yanlış alarm.** LoRA modeli YES yönüne de itiyor: drone'suz bulanık kırpmaların bir kısmında model şekli drone'a yoruyor. Kazanç (43–46 kırpma) kayıptan (7–8 kırpma; bunun 4–7'si yanlış "var", kalanı yazılmamış karar) büyüktür, ama yanlış alarmın pahalı olduğu bir uygulamada bu bedel önemlidir. Bedeli azaltmak için LoRA çarpanı ve drone'suz örneklerin kayıp ağırlığı değiştirildi. Val'de seçilen ayar (ağırlık 3, denge 0.923'e karşı 0.906) test'te doğrulanmadı: 0.855 / 0.910 / 0.904, ağırlıksız LoRA'da 0.893 / 0.904 / 0.904.
 
 **Eğitimsiz müdahaleler.** Hiçbiri doğrulanmadı. 19 rastgele yönün geniş dağılımı, tek bir rastgele kontrolle yapılan yönlendirme iddialarının yanıltıcı olabileceğini gösteriyor.
 

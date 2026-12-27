@@ -569,3 +569,38 @@ Val: 67 drone'lu, 62 drone'suz. Düzenlemesiz model aynı bölmede 36 / 58 (deng
 - Tohum 0'da 8 drone kayboldu, hiç kazanılmadı (p = 0.008).
 - Düzenlemesiz modele göre kazanç sürüyor: 35 / 43 / 45 drone'lu kırpma düzeldi, hiçbiri bozulmadı.
 - **Karar:** ana yöntem ilk haliyle kalıyor (LoRA 8–14, ağırlık 1, çarpan 1.0). Test sonucuna bakıp başka çarpan seçilmeyecek.
+
+## 28 Aralık: Üç yeni yöntemin sonucu (C): tek vektör LoRA'ya çok yaklaşıyor
+
+Veri: `docs/veri/yeni_yontemler/` (bütün kararlar, seçim, öğrenilen vektörler).
+
+**Val (67 drone'lu, 62 drone'suz):**
+
+| Aday (tohum 0 / 1 / 2) | Drone'lu doğru | Drone'suz doğru | Ort. denge |
+|---|---|---|---|
+| **tek vektör, 10. katman** | 63 / 64 / 65 | 48 / 52 / 52 | **0.886** |
+| tek vektör, 20. katman | 44 / 51 / 45 | 60 / 60 / 61 | 0.835 |
+| kendi doğru düşünceleriyle eğitilen LoRA 8–14 | 49 / 41 / 40 | 59 / 61 / 60 | 0.807 |
+| kontrast, CLAHE (eğitimsiz) | 37 | 61 | 0.768 |
+| kontrast, germe (eğitimsiz) | 35 | 59 | 0.737 |
+| düzenlemesiz (kıyas) | 36 | 58 | 0.736 |
+
+**Test (178 kırpma), kurala göre yalnız seçilen aday, bir kez:**
+
+| | Drone'lu (91) | Drone'suz (87) | Denge | Öğrenilen sayı |
+|---|---|---|---|---|
+| düzenlemesiz | 40 | 83 | 0.697 | 0 |
+| **tek vektör, 10. katman** (3 tohum) | **84 / 84 / 84** | 72 / 73 / 73 | 0.875 / 0.881 / 0.881 | 2.048 |
+| LoRA 8–14 (3 tohum) | 83 / 86 / 85 | 76 / 75 / 76 | 0.893 / 0.904 / 0.904 | 2.179.072 |
+
+- **Ölçüt 1 sağlandı:** üç tohumda da 44 drone'lu kırpma düzeldi, hiçbiri bozulmadı (p < 10⁻¹²; çekim düzeyinde 9 iyileşen, 0 kötüleşen, p = 0.004).
+- **Ölçüt 2 sağlanmadı:** tek vektör LoRA'dan iyi değil; denge üç tohumda da 0.018–0.023 daha düşük.
+- **Yorum:** LoRA'nın kazancının büyük kısmı, bütün tokenlara eklenen sabit tek bir yöne sığıyor. Termal hatası büyük ölçüde tek yönlü bir kayma gibi davranıyor.
+- **Yalnız eşik kayması mı? (plan dışı)** Tam olarak değil: düşünmeden AUROC 0.952'den 0.976–0.979'a çıkıyor (LoRA 0.981–0.983); yani sıralama da biraz düzeliyor. Yine de etkinin çoğu "var" yönüne itme. Düşünen modele yalnız eşik ayarı 0.816 veriyordu.
+- Üç tohumun vektörleri birbirine benziyor (kosinüs 0.70–0.80). 26 Aralık'taki rastgele yönler ortalama 37/91, en iyisi 57/91 vermişti; itme büyüklükleri farklı olduğundan doğrudan kıyas değildir.
+- **Yer yine önemli:** aynı vektör yöntemi 20. katmanda val'de 0.835, 10. katmanda 0.886.
+- **Bedel:** drone'suz doğruluk 83'ten 72–73'e indi (p = 0.002–0.003).
+- **Doğru düşüncelerle eğitim** val'de az kazandırdı (0.807); bu ayarlarda yalnız kararla eğitim daha iyi. Kontrast artırma belirgin bir kazanç vermedi.
+- Sınır: tek veri seti, 10 çekim; test bölmesi daha önce LoRA için ölçülmüştü.
+
+**Düzeltme (LoRA 8–14, tam test):** drone'suz kırpmalarda 7–8 fazladan hatanın hepsi yanlış alarm değil. Yanlış "var" sayısı 3'ten 7 / 10 / 9'a çıktı (4–7 fazla); kalanı yazılmamış karar.

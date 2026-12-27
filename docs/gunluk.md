@@ -64,3 +64,5 @@
 
 ## 2026-12-28
 - Drone'suz ağırlığı 3 test'te doğrulanmadı: denge 0.855 / 0.910 / 0.904, şimdiki LoRA 0.893 / 0.904 / 0.904. Ana yöntem değişmedi.
+- Üç yeni yöntem tamamlandı. 10. katmana eklenen tek vektör (2.048 sayı) test'te drone'lu doğruyu 40'tan 84/91'e çıkardı (3 tohum); LoRA'ya çok yakın ama ondan iyi değil. Düşünceyle eğitim ve kontrast zayıf kaldı.
+- Sunum yeni sonuçlarla güncellendi.
