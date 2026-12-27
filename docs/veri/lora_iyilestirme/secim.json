@@ -1,0 +1,166 @@
+{
+ "secilen": "neg3",
+ "tablo": {
+  "doz1.0": [
+   {
+    "drone": 62,
+    "n_drone": 67,
+    "bos": 52,
+    "n_bos": 62,
+    "denge": 0.8820414058738566,
+    "yanlis_alarm": 4,
+    "karar_yok": 9,
+    "token": 149.89147286821705
+   },
+   {
+    "drone": 63,
+    "n_drone": 67,
+    "bos": 55,
+    "n_bos": 62,
+    "denge": 0.9136976408281174,
+    "yanlis_alarm": 3,
+    "karar_yok": 6,
+    "token": 135.7906976744186
+   },
+   {
+    "drone": 64,
+    "n_drone": 67,
+    "bos": 55,
+    "n_bos": 62,
+    "denge": 0.9211603273952816,
+    "yanlis_alarm": 4,
+    "karar_yok": 4,
+    "token": 125.34883720930233
+   }
+  ],
+  "doz0.75": [
+   {
+    "drone": 60,
+    "n_drone": 67,
+    "bos": 55,
+    "n_bos": 62,
+    "denge": 0.891309581126625,
+    "yanlis_alarm": 1,
+    "karar_yok": 9,
+    "token": 146.13953488372093
+   },
+   {
+    "drone": 62,
+    "n_drone": 67,
+    "bos": 57,
+    "n_bos": 62,
+    "denge": 0.9223639865190179,
+    "yanlis_alarm": 2,
+    "karar_yok": 5,
+    "token": 128.87596899224806
+   },
+   {
+    "drone": 59,
+    "n_drone": 67,
+    "bos": 58,
+    "n_bos": 62,
+    "denge": 0.9080404429465575,
+    "yanlis_alarm": 2,
+    "karar_yok": 7,
+    "token": 131.1627906976744
+   }
+  ],
+  "doz0.5": [
+   {
+    "drone": 59,
+    "n_drone": 67,
+    "bos": 58,
+    "n_bos": 62,
+    "denge": 0.9080404429465575,
+    "yanlis_alarm": 1,
+    "karar_yok": 6,
+    "token": 164.28682170542635
+   },
+   {
+    "drone": 59,
+    "n_drone": 67,
+    "bos": 60,
+    "n_bos": 62,
+    "denge": 0.9241694752046221,
+    "yanlis_alarm": 2,
+    "karar_yok": 3,
+    "token": 138.70542635658916
+   },
+   {
+    "drone": 60,
+    "n_drone": 67,
+    "bos": 58,
+    "n_bos": 62,
+    "denge": 0.9155031295137217,
+    "yanlis_alarm": 3,
+    "karar_yok": 3,
+    "token": 140.07751937984497
+   }
+  ],
+  "doz0.25": [
+   {
+    "drone": 55,
+    "n_drone": 67,
+    "bos": 60,
+    "n_bos": 62,
+    "denge": 0.8943187289359653,
+    "yanlis_alarm": 1,
+    "karar_yok": 7,
+    "token": 176.85271317829458
+   },
+   {
+    "drone": 55,
+    "n_drone": 67,
+    "bos": 60,
+    "n_bos": 62,
+    "denge": 0.8943187289359653,
+    "yanlis_alarm": 0,
+    "karar_yok": 8,
+    "token": 171.4418604651163
+   },
+   {
+    "drone": 55,
+    "n_drone": 67,
+    "bos": 60,
+    "n_bos": 62,
+    "denge": 0.8943187289359653,
+    "yanlis_alarm": 1,
+    "karar_yok": 5,
+    "token": 165.36434108527132
+   }
+  ],
+  "neg3": [
+   {
+    "drone": 61,
+    "n_drone": 67,
+    "bos": 57,
+    "n_bos": 62,
+    "denge": 0.9149012999518535,
+    "yanlis_alarm": 1,
+    "karar_yok": 5,
+    "token": 144.42635658914728
+   },
+   {
+    "drone": 59,
+    "n_drone": 67,
+    "bos": 61,
+    "n_bos": 62,
+    "denge": 0.9322339913336544,
+    "yanlis_alarm": 0,
+    "karar_yok": 6,
+    "token": 117.31007751937985
+   },
+   {
+    "drone": 63,
+    "n_drone": 67,
+    "bos": 56,
+    "n_bos": 62,
+    "denge": 0.9217621569571497,
+    "yanlis_alarm": 3,
+    "karar_yok": 5,
+    "token": 123.75193798449612
+   }
+  ]
+ },
+ "eksik": []
+}

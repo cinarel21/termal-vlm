@@ -1,0 +1,138 @@
+{
+ "tablo": {
+  "0_6": [
+   {
+    "drone": 57,
+    "n_drone": 67,
+    "bos": 54,
+    "n_bos": 62,
+    "denge": 0.8608570052961002,
+    "yanlis_alarm": 2,
+    "karar_yok": 12,
+    "token": 165.03875968992247
+   },
+   {
+    "drone": 65,
+    "n_drone": 67,
+    "bos": 55,
+    "n_bos": 62,
+    "denge": 0.9286230139624458,
+    "yanlis_alarm": 4,
+    "karar_yok": 3,
+    "token": 136.2015503875969
+   }
+  ],
+  "12_18": [
+   {
+    "drone": 63,
+    "n_drone": 67,
+    "bos": 55,
+    "n_bos": 62,
+    "denge": 0.9136976408281174,
+    "yanlis_alarm": 0,
+    "karar_yok": 7,
+    "token": 146.62790697674419
+   },
+   {
+    "drone": 60,
+    "n_drone": 67,
+    "bos": 56,
+    "n_bos": 62,
+    "denge": 0.8993740972556572,
+    "yanlis_alarm": 2,
+    "karar_yok": 6,
+    "token": 138.015503875969
+   }
+  ],
+  "17_23": [
+   {
+    "drone": 42,
+    "n_drone": 67,
+    "bos": 60,
+    "n_bos": 62,
+    "denge": 0.797303803562831,
+    "yanlis_alarm": 1,
+    "karar_yok": 10,
+    "token": 172.93798449612405
+   },
+   {
+    "drone": 50,
+    "n_drone": 67,
+    "bos": 60,
+    "n_bos": 62,
+    "denge": 0.8570052961001444,
+    "yanlis_alarm": 1,
+    "karar_yok": 9,
+    "token": 167.64341085271317
+   }
+  ],
+  "21_27": [
+   {
+    "drone": 39,
+    "n_drone": 67,
+    "bos": 59,
+    "n_bos": 62,
+    "denge": 0.7668512277323063,
+    "yanlis_alarm": 0,
+    "karar_yok": 19,
+    "token": 200.5968992248062
+   },
+   {
+    "drone": 37,
+    "n_drone": 67,
+    "bos": 60,
+    "n_bos": 62,
+    "denge": 0.7599903707270101,
+    "yanlis_alarm": 2,
+    "karar_yok": 17,
+    "token": 191.5581395348837
+   }
+  ],
+  "rgb_base": [
+   {
+    "drone": 39,
+    "n_drone": 67,
+    "bos": 63,
+    "n_bos": 63,
+    "denge": 0.791044776119403,
+    "yanlis_alarm": 0,
+    "karar_yok": 2,
+    "token": 129.27692307692308
+   }
+  ],
+  "rgb_lora": [
+   {
+    "drone": 50,
+    "n_drone": 67,
+    "bos": 60,
+    "n_bos": 63,
+    "denge": 0.8493248045486852,
+    "yanlis_alarm": 0,
+    "karar_yok": 6,
+    "token": 141.19230769230768
+   },
+   {
+    "drone": 53,
+    "n_drone": 67,
+    "bos": 62,
+    "n_bos": 63,
+    "denge": 0.8875858801231935,
+    "yanlis_alarm": 0,
+    "karar_yok": 7,
+    "token": 123.31538461538462
+   },
+   {
+    "drone": 55,
+    "n_drone": 67,
+    "bos": 62,
+    "n_bos": 63,
+    "denge": 0.9025112532575219,
+    "yanlis_alarm": 1,
+    "karar_yok": 2,
+    "token": 111.20769230769231
+   }
+  ]
+ },
+ "eksik": [],
+ "not": "betimsel; seçimde kullanılmadı"
+}

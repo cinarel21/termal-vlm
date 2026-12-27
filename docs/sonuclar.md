@@ -519,3 +519,35 @@ Aynı 178 termal test kırpması. Betikler: `17_gorsel_model.py`, `18_gorsel_kiy
 - **Başarı ölçütü:** (1) düzenlemesiz modele karşı drone'lularda iki yönlü işaret testi, bütün tohumlarda p < 0.05; (2) karar kaybıyla eğitilen LoRA 8–14'ten iyi denmesi için test denge doğruluğu aynı tohumda üç kez de yüksek olmalı.
 - Beklenti: `yon10` LoRA'ya yaklaşırsa hata büyük ölçüde tek yönlü bir kaymadır; yaklaşamazsa düzeltme tek vektöre sığmıyordur.
 - Test bölmesi LoRA için daha önce ölçüldüğünden bu karşılaştırma tamamen taze bir test değildir.
+
+## 27 Aralık: LoRA iyileştirme, val sonucu (B)
+
+Val: 67 drone'lu, 62 drone'suz. Düzenlemesiz model aynı bölmede 36 / 58 (denge 0.736). Veri: `docs/veri/lora_iyilestirme/`.
+
+| Aday (LoRA 8–14, tohum 0 / 1 / 2) | Drone'lu doğru | Drone'suz doğru | Yanlış alarm | Ort. denge |
+|---|---|---|---|---|
+| çarpan 1.0 (şimdiki) | 62 / 63 / 64 | 52 / 55 / 55 | 4 / 3 / 4 | 0.906 |
+| çarpan 0.75 | 60 / 62 / 59 | 55 / 57 / 58 | 1 / 2 / 2 | 0.907 |
+| çarpan 0.5 | 59 / 59 / 60 | 58 / 60 / 58 | 1 / 2 / 3 | 0.916 |
+| çarpan 0.25 | 55 / 55 / 55 | 60 / 60 / 60 | 1 / 0 / 1 | 0.894 |
+| **drone'suz ağırlığı 3** | 61 / 59 / 63 | 57 / 61 / 56 | 1 / 0 / 3 | **0.923** |
+
+- **Kurala göre seçilen: drone'suz ağırlığı 3.** Fark küçük (0.923'e 0.906) ve beş aday arasından seçildi; iyileşme sayılması için test gerekiyor.
+- Drone'suz hataların çoğu "drone var" demek değil, 512 tokende karar yazamamak.
+- Çarpan bir ayar düğmesi gibi: küçüldükçe daha az drone bulunuyor, drone'suz doğruluk artıyor.
+
+**Katman taraması (2 tohum, betimsel):**
+
+| Katmanlar | Drone'lu doğru | Drone'suz doğru | Ort. denge |
+|---|---|---|---|
+| 0–6 | 57 / 65 | 54 / 55 | 0.895 |
+| 8–14 (3 tohum) | 62 / 63 / 64 | 52 / 55 / 55 | 0.906 |
+| 12–18 | 63 / 60 | 55 / 56 | 0.907 |
+| 17–23 | 42 / 50 | 60 / 60 | 0.827 |
+| 21–27 | 39 / 37 | 59 / 60 | 0.763 |
+
+- 18. katmana kadar olan üç aralık birbirine yakın; geç katmanlarda kazanç düşüyor. 8–14 tek özel aralık değil. Sonuç, düzeltmenin **görüntü bilgisinin aktarımı bitmeden (10–16)** yapılması gerektiği fikriyle uyumlu; 2 tohumla kesin kanıt değil. 21–27 düzenlemesize (0.736) yakın.
+
+**Renkli görüntü (val, 67 / 63):** düzenlemesiz 39 / 63; termalde eğitilen LoRA ile 50 / 53 / 55 ve 60 / 62 / 62. Termal eğitim renklide genel başarıyı düşürmedi: denge 0.791'den ortalama 0.880'e çıktı, drone'suz doğruluk 1–3 kırpma azaldı.
+
+**Test planı (koşudan önce):** `notebooks/12_neg3_test.ipynb`, drone'suz ağırlığı 3, 3 tohum, 178 kırpma, bir kez. Kıyas 26 Aralık'taki aynı tohumlu LoRA 8–14; yeniden eğitimde kayıp eğrileri birebir aynı çıktığı için o sonuçlar geçerli. Ölçüt değişmedi: üç tohumun üçünde de daha yüksek denge.

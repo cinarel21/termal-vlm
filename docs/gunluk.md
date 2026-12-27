@@ -60,3 +60,4 @@
 - LoRA'nın yanlış alarmını azaltma denemesi planlandı: çarpan, drone'suz ağırlığı, katman taraması, renkli görüntü kontrolü. Planlar koşudan önce `sonuclar.md`'de.
 - Görsel model kıyası tamamlandı: Qwen'in görsel kodlayıcısı + doğrusal sınıflandırıcı termalde 0.961, düşünen model 0.697, LoRA 8–14 ile 0.89–0.90. Bilgi gözden giriyor, hata sonrasında.
 - Üç yeni yöntem planlandı ve başlatıldı (`scripts/19_yeni_yontemler.py`): modelin kendi doğru düşünceleriyle eğitim, tek öğrenilmiş yön, eğitimsiz kontrast artırma.
+- LoRA iyileştirme koşusunun val sonucu: kurala göre drone'suz ağırlığı 3 seçildi (denge 0.923, şimdiki 0.906). 18. katmana kadar olan aralıklar benzer, geç katmanlar zayıf. Seçilen aday test'e gönderildi (`notebooks/12_neg3_test.ipynb`).
