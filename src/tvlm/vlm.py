@@ -90,8 +90,28 @@ def load_vlm(model_id: str, dtype: torch.dtype = torch.float16, device: str = "c
     return VLM(model, processor, tok, yes_id, no_id, thinking, ppt)
 
 
-def prepare_image(path: str, side: int = IMAGE_SIDE) -> Image.Image:
-    return Image.open(path).convert("RGB").resize((side, side), Image.BICUBIC)
+def prepare_image(path: str, side: int = IMAGE_SIDE, contrast: str = "none") -> Image.Image:
+    """contrast: "none" | "auto" (en koyu/en parlak %1 kırpılıp gerilir) | "clahe" (yerel)."""
+    im = Image.open(path).convert("RGB")
+    if contrast == "auto":
+        from PIL import ImageOps
+        im = ImageOps.autocontrast(im.convert("L"), cutoff=1).convert("RGB")
+    elif contrast == "clahe":
+        import cv2
+        g = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(np.array(im.convert("L")))
+        im = Image.fromarray(g).convert("RGB")
+    elif contrast != "none":
+        raise ValueError(contrast)
+    return im.resize((side, side), Image.BICUBIC)
+
+
+def add_vector(layer: torch.nn.Module, v: torch.Tensor):
+    """Katman çıkışına bütün token konumlarında v ekler; v eğitilebilir olabilir."""
+    def hook(_m, _i, out):
+        h = out[0] if isinstance(out, tuple) else out
+        h = h + v.to(h.device, h.dtype)
+        return (h,) + tuple(out[1:]) if isinstance(out, tuple) else h
+    return layer.register_forward_hook(hook)
 
 
 def build_inputs(vlm: VLM, image: Image.Image, prompt: str) -> dict:

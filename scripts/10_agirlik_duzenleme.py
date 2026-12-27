@@ -55,6 +55,9 @@ ap.add_argument("--think-neg", action="store_true", help="düşünme kontrolüne
 ap.add_argument("--adapter", default="",
                 help="LoRA adaptör klasörü (11_lora_hedefli.py çıktısı); yalnız 'base' koşuluyla, adaptörlü modeli ölçer")
 ap.add_argument("--adapter-scale", type=float, default=1.0, help="LoRA etkisinin çarpanı (1 = eğitildiği gibi)")
+ap.add_argument("--vector", default="", help="öğrenilmiş yön (19_yeni_yontemler.py vektor çıktısı, .npz)")
+ap.add_argument("--contrast", choices=["none", "clahe", "auto"], default="none",
+                help="eğitimsiz görüntü ön işleme")
 ap.add_argument("--boot", type=int, default=2000)
 ap.add_argument("--out", default="runs/agirlik")
 args = ap.parse_args()
@@ -103,6 +106,10 @@ if args.adapter:
                 m.scaling[k] *= args.adapter_scale
                 n_scaled += 1
     print(f"adaptör yüklendi: {args.adapter} (çarpan {args.adapter_scale}, {n_scaled} matris)", flush=True)
+if args.vector:
+    z = np.load(args.vector)
+    V.add_vector(layers[int(z["layer"])], torch.from_numpy(z["v"]))
+    print(f"yön yüklendi: katman {int(z['layer'])}", flush=True)
 details = None
 if args.ww_csv:
     import pandas as pd
@@ -133,7 +140,7 @@ def build_plan(spec: str) -> list:
 
 @torch.no_grad()
 def decision_delta(r: dict) -> float:
-    inp = V.build_inputs(vlm, V.prepare_image(r["path"]), V.PROMPTS[args.prompt])
+    inp = V.build_inputs(vlm, V.prepare_image(r["path"], contrast=args.contrast), V.PROMPTS[args.prompt])
     ids = V.forced_sequence(vlm, inp, torch.zeros(0, dtype=torch.long), 0)
     o = V.forward(vlm, inp, ids)
     return V.logit_diff(vlm, o.logits[0, -1].float())
@@ -141,7 +148,7 @@ def decision_delta(r: dict) -> float:
 
 @torch.no_grad()
 def think(r: dict) -> dict:
-    inp = V.build_inputs(vlm, V.prepare_image(r["path"]), V.PROMPTS[args.prompt])
+    inp = V.build_inputs(vlm, V.prepare_image(r["path"], contrast=args.contrast), V.PROMPTS[args.prompt])
     gen = V.generate_reasoning(vlm, inp, max_new_tokens=args.think_budget)
     rlen = V.reasoning_length(vlm, gen)
     ids = V.forced_sequence(vlm, inp, gen, min(args.think_budget, rlen))

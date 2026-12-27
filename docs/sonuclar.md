@@ -503,3 +503,19 @@ Aynı 178 termal test kırpması. Betikler: `17_gorsel_model.py`, `18_gorsel_kiy
 - Renkli test kırpmalarında (180) renklide eğitilen sınıflandırıcılar 0.90–0.94.
 - **Sınırlar:** Görsel sınıflandırıcılar etiketle eğitildi, düzenlemesiz VLM eğitilmedi; 0.961 ile 0.697 farkının bir kısmı eşik/karar kaymasıdır (yalnız eşik ayarı düşünmeden 0.911 vermişti). Qwen gözünde seçilen C=1.0 denenen aralığın ucundaydı. Tek veri seti, 10 çekim.
 - Uygulama açısından: yalnız drone var/yok sorusu için küçük bir görsel model yeterli ve daha ucuz. VLM'in burada incelenme nedeni düşünme sürecini anlamak.
+
+## 27 Aralık: Üç yeni yöntemin planı (koşudan önce yazıldı)
+
+**C. Yeni yöntemler** (`scripts/19_yeni_yontemler.py`, `scripts/20_aday_sec.py`, `notebooks/11_yeni_yontemler.ipynb`). Şimdiki LoRA yalnız karar tokenı üzerinden eğitiliyor. Üç başka yol sınanıyor:
+
+| Aday | Ne değişiyor | Tohum |
+|---|---|---|
+| `dusunce` | LoRA 8–14, modelin kendi ürettiği **doğru düşüncelerin metniyle** eğitilir (STaR benzeri). Düzenlemesiz model her train kırpmasında örneklemeyle 4 kez düşünür; doğru biten düşüncelerden kırpma başına en çok 2'si kullanılır | 3 |
+| `yon10`, `yon20` | Ağırlıklar donuk; 10. ya da 20. katmanın çıkışına eklenen tek bir vektör (2.048 sayı) öğrenilir | 3'er |
+| `clahe`, `auto` | Eğitim yok; görüntünün kontrastı artırılır | – |
+
+- Ölçüm: val (67 drone'lu, 62 drone'suz), 512 token, modelin kendi yazdığı karar; yazılmayan karar yanlış.
+- **Seçim kuralı:** tohumların ortalama denge doğruluğu en yüksek aday; eşitlikte yanlış alarmı az olan. Seçimi betik otomatik yapar, yalnız seçilen aday test'te (178 kırpma) bir kez koşulur.
+- **Başarı ölçütü:** (1) düzenlemesiz modele karşı drone'lularda iki yönlü işaret testi, bütün tohumlarda p < 0.05; (2) karar kaybıyla eğitilen LoRA 8–14'ten iyi denmesi için test denge doğruluğu aynı tohumda üç kez de yüksek olmalı.
+- Beklenti: `yon10` LoRA'ya yaklaşırsa hata büyük ölçüde tek yönlü bir kaymadır; yaklaşamazsa düzeltme tek vektöre sığmıyordur.
+- Test bölmesi LoRA için daha önce ölçüldüğünden bu karşılaştırma tamamen taze bir test değildir.

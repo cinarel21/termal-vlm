@@ -94,3 +94,27 @@ def test_visual_boost_matches_eager_when_inactive_and_boosts_when_active():
     # log(2) önyargısı: görüntü olasılık kütlesinin odds'u tam 2 katına çıkar
     p, p2 = w[0, 0, 0, img].sum(), w2[0, 0, 0, img].sum()
     assert abs((p2 / (1 - p2)) / (p / (1 - p)) - 2.0) < 1e-4
+
+
+def test_add_vector_shifts_all_positions():
+    import torch
+    from tvlm.vlm import add_vector
+    layer = torch.nn.Identity()
+    h = add_vector(layer, torch.tensor([1.0, -2.0]))
+    x = torch.zeros(1, 3, 2)
+    assert torch.equal(layer(x), torch.tensor([1.0, -2.0]).expand(1, 3, 2))
+    h.remove()
+    assert torch.equal(layer(x), x)
+
+
+def test_candidate_selection_rule():
+    import importlib.util
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[1] / "scripts" / "20_aday_sec.py"
+    spec = importlib.util.spec_from_file_location("aday_sec", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    a = [{"denge": 0.8, "yanlis_alarm": 5}]
+    b = [{"denge": 0.8, "yanlis_alarm": 3}]
+    c = [{"denge": 0.7, "yanlis_alarm": 0}]
+    assert m.sec({"a": a, "b": b, "c": c}) == "b"
