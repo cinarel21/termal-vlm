@@ -76,6 +76,7 @@ notebooks/
   08_lora_tam_test.ipynb   LoRA: bütün test videoları, modelin kendi kararı
   09_gorsel_model.ipynb    dil modeli olmayan görsel modeller
   10_lora_iyilestirme.ipynb  LoRA dozu, katman taraması, renkli görüntü kontrolü
+  12_neg3_test.ipynb      seçilen LoRA ayarının test koşusu
 tests/                     modelden bağımsız birim testleri (CPU)
 docs/                      sunum, rapor taslağı, literatür, Kaggle rehberi, günlük
 ```

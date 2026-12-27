@@ -551,3 +551,21 @@ Val: 67 drone'lu, 62 drone'suz. Düzenlemesiz model aynı bölmede 36 / 58 (deng
 **Renkli görüntü (val, 67 / 63):** düzenlemesiz 39 / 63; termalde eğitilen LoRA ile 50 / 53 / 55 ve 60 / 62 / 62. Termal eğitim renklide genel başarıyı düşürmedi: denge 0.791'den ortalama 0.880'e çıktı, drone'suz doğruluk 1–3 kırpma azaldı.
 
 **Test planı (koşudan önce):** `notebooks/12_neg3_test.ipynb`, drone'suz ağırlığı 3, 3 tohum, 178 kırpma, bir kez. Kıyas 26 Aralık'taki aynı tohumlu LoRA 8–14; yeniden eğitimde kayıp eğrileri birebir aynı çıktığı için o sonuçlar geçerli. Ölçüt değişmedi: üç tohumun üçünde de daha yüksek denge.
+
+## 28 Aralık: Drone'suz ağırlığı 3, test sonucu (B): ölçüt sağlanmadı
+
+178 test kırpması, bir kez koşuldu. Ham kararlar: `docs/veri/lora_iyilestirme/kararlar_test_neg3.csv`.
+
+| Tohum | | Drone'lu (91) | Drone'suz (87) | Yanlış alarm | Denge |
+|---|---|---|---|---|---|
+| 0 | LoRA 8–14 | 83 | 76 | 7 | **0.893** |
+| 0 | + drone'suz ağırlığı 3 | 75 | 77 | 7 | 0.855 |
+| 1 | LoRA 8–14 | 86 | 75 | 10 | 0.904 |
+| 1 | + drone'suz ağırlığı 3 | 83 | 79 | 4 | **0.910** |
+| 2 | LoRA 8–14 | 85 | 76 | 9 | 0.904 |
+| 2 | + drone'suz ağırlığı 3 | 85 | 76 | 9 | 0.904 |
+
+- **Üç tohumun yalnız birinde daha iyi; ölçüt üçünü de istiyordu. İyileşme doğrulanmadı.** Val'deki küçük üstünlük (0.923'e 0.906) test'e taşınmadı.
+- Tohum 0'da 8 drone kayboldu, hiç kazanılmadı (p = 0.008).
+- Düzenlemesiz modele göre kazanç sürüyor: 35 / 43 / 45 drone'lu kırpma düzeldi, hiçbiri bozulmadı.
+- **Karar:** ana yöntem ilk haliyle kalıyor (LoRA 8–14, ağırlık 1, çarpan 1.0). Test sonucuna bakıp başka çarpan seçilmeyecek.

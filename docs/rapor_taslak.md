@@ -115,7 +115,7 @@ Hatanın görmede mi yoksa dil kısmında mı olduğunu ayırmak için aynı kı
 
 **Düşünmek gerekli mi?** Bu görevde kazanç gösterilemedi. Düzenlemesiz modelde düşünmeden yalnız eşik ayarı 0.911 denge doğruluğu verdi; LoRA 8–14 düşünerek 0.893–0.904, düşünmeden 0.928–0.934. Düşünen model için seçilen eşik ise 0.816'da kaldı. LoRA'nın katkısı, düşünme açık kalacaksa kararı onarması ve düşünceyi kısaltmasıdır.
 
-**Duyarlılık ve yanlış alarm.** LoRA modeli YES yönüne de itiyor: drone'suz bulanık kırpmaların bir kısmında model şekli drone'a yoruyor. Kazanç (43–46 kırpma) kayıptan (7–8 kırpma) büyüktür, ama yanlış alarmın pahalı olduğu bir uygulamada bu bedel önemlidir.
+**Duyarlılık ve yanlış alarm.** LoRA modeli YES yönüne de itiyor: drone'suz bulanık kırpmaların bir kısmında model şekli drone'a yoruyor. Kazanç (43–46 kırpma) kayıptan (7–8 kırpma) büyüktür, ama yanlış alarmın pahalı olduğu bir uygulamada bu bedel önemlidir. Bedeli azaltmak için LoRA çarpanı ve drone'suz örneklerin kayıp ağırlığı değiştirildi. Val'de seçilen ayar (ağırlık 3, denge 0.923'e karşı 0.906) test'te doğrulanmadı: 0.855 / 0.910 / 0.904, ağırlıksız LoRA'da 0.893 / 0.904 / 0.904.
 
 **Eğitimsiz müdahaleler.** Hiçbiri doğrulanmadı. 19 rastgele yönün geniş dağılımı, tek bir rastgele kontrolle yapılan yönlendirme iddialarının yanıltıcı olabileceğini gösteriyor.
 
@@ -123,7 +123,7 @@ Hatanın görmede mi yoksa dil kısmında mı olduğunu ayırmak için aynı kı
 Küçük örneklem, aynı videodan birden çok kare, tek model ve tek veri seti. Görev tam kare tespit değil, kırpma üzerinde var/yok sorusudur. Test bölmesi 10 çekimden oluşur ve LoRA için daha önce de ölçülmüştür.
 
 ## 6. 2. aşama planı
-- AS5: LoRA 8–14'ün yanlış alarmını azaltmak; başka bir termal veri setinde sınamak.
+- AS5: LoRA 8–14'ün yanlış alarmını azaltmak (ilk deneme doğrulanmadı); başka bir termal veri setinde sınamak.
 - Termal ile RGB karşılaştırması; büyük ölçekli deneyler İTÜ UHeM'de; makale.
 
 ## 7. Takvim
