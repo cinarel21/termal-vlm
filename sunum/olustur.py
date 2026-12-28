@@ -152,9 +152,18 @@ for i, (u, b, ic, son, sin) in enumerate(S, 1):
     h += f'<section class="{sin}">' + (f'<div class="ust">● {u}</div><h1>{b}</h1>' if b else "") + ic + (f'<div class="son">{son}</div>' if son else "")
     h += (f'<div class="alt"><span>Termal VLM · Elif Beyza Çınar</span><span>{i} / {len(S)}</span></div>' if i > 1 else "") + "</section>"
 d = Path(__file__).parent
-(d / "sunum.html").write_text(h, encoding="utf-8", newline="\n")
+if "--notlu" in sys.argv:  # her slaytın altına açıklama: sunumu dinlemeyen okuyucu için
+    sys.argv.remove("--notlu")
+    parca = h.split("</section>")
+    for i, n in enumerate(json.load(open(d / "notlar.json", encoding="utf-8"))):
+        parca[i] += f'</section><div class="not">{n}</div>'
+    parca[len(S) - 1] += '</section><div class="not"></div>'
+    h = "".join(parca).replace("</style>", "@page{size:1440px 1030px}section{break-after:avoid!important;page-break-after:avoid!important}"
+        ".not{box-sizing:border-box;width:1440px;height:219px;padding:26px 90px;background:#fff;font:400 23px/1.45 'Nunito Sans';color:#1B2440;break-after:page}.not:last-child{break-after:auto}</style>")
+HTML = d / ("sunum_notlu.html" if "class=\"not\"" in h else "sunum.html")
+HTML.write_text(h, encoding="utf-8", newline="\n")
 if __name__ == "__main__":
     tar = next(p for p in (Path("C:/Program Files/Google/Chrome/Application/chrome.exe"), Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"), Path("/usr/bin/chromium")) if p.exists())
     cik = Path(sys.argv[1]) if len(sys.argv) > 1 else d / "Termal_VLM_Sunum.pdf"
-    subprocess.run([str(tar), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000", f"--print-to-pdf={cik}", (d / "sunum.html").as_uri()], check=True, capture_output=True, timeout=55)
+    subprocess.run([str(tar), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000", f"--print-to-pdf={cik}", HTML.as_uri()], check=True, capture_output=True, timeout=55)
     print(len(S), "slayt ->", cik)
