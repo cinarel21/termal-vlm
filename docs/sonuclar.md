@@ -604,3 +604,13 @@ Veri: `docs/veri/yeni_yontemler/` (bütün kararlar, seçim, öğrenilen vektör
 - Sınır: tek veri seti, 10 çekim; test bölmesi daha önce LoRA için ölçülmüştü.
 
 **Düzeltme (LoRA 8–14, tam test):** drone'suz kırpmalarda 7–8 fazladan hatanın hepsi yanlış alarm değil. Yanlış "var" sayısı 3'ten 7 / 10 / 9'a çıktı (4–7 fazla); kalanı yazılmamış karar.
+
+## 28 Aralık: Tek vektörün kontrol planı (D, koşudan önce yazıldı)
+
+`scripts/21_vektor_kontrol.py`, `notebooks/13_vektor_kontrol.ipynb`. Soru: 10. katmana eklenen vektörün etkisi yöne özgü mü, yoksa aynı büyüklükte herhangi bir itme de aynı işi yapar mı?
+
+- Val (67 drone'lu, 62 drone'suz), 512 token, modelin kendi yazdığı karar. Öğrenilen vektörün val sonucu belli: drone'lu 63 / 64 / 65, drone'suz 48 / 52 / 52, denge 0.857 / 0.897 / 0.904.
+- Koşullar: öğrenilen vektörlerle aynı ortalama uzunlukta 19 rastgele yön; üç vektörün tersi; üç vektörün yarı gücü.
+- **Ölçüt:** öğrenilen vektörün ortalama dengesi (0.886) 19 rastgele yönün hepsinden yüksekse etki yöne özgü sayılır (sıra p = 1/20 = 0.05). Biri bile yetişirse iddia edilmez.
+- Ters yön ve yarım güç betimseldir. Beklenti: ters yön bulunan drone sayısını düzenlemesizin (36/67) altına indirir.
+- Sınır: 10. katman vektörü val'de seçildiği için val kıyası öğrenilen vektörün biraz lehinedir.
