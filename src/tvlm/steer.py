@@ -49,7 +49,7 @@ def random_direction(d: int, seed: int) -> np.ndarray:
 
 def parse_decision(text: str) -> Optional[int]:
     """Üretilen metindeki son 'DECISION: YES/NO' satırını okur. 1=drone, 0=değil, None=yok."""
-    m = re.findall(r"DECISION\s*:\s*(YES|NO)", text, flags=re.IGNORECASE)
+    m = re.findall(r"DECISION\s*:[\s*]*(YES|NO)", text, flags=re.IGNORECASE)
     if not m:
         return None
     return 1 if m[-1].upper() == "YES" else 0

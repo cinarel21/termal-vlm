@@ -71,3 +71,4 @@
 
 ## 2026-12-30
 - İkinci sunum test sonuçları üzerine yeniden hazırlandı; iki sunum depo ana dizinine kondu (`Sunum_1.pdf`, `Sunum_2.pdf`).
+- Başka görsel dil modellerinde sınama planlandı ve başlatıldı: InternVL3.5-2B ve Qwen3-VL-4B-Thinking.

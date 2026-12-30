@@ -81,6 +81,8 @@ notebooks/
   11_yeni_yontemler.ipynb düşünce eğitimi, tek vektör, kontrast
   12_neg3_test.ipynb      seçilen LoRA ayarının test koşusu
   13_vektor_kontrol.ipynb tek vektörün rastgele, ters ve yarım güç kontrolleri
+  14_internvl.ipynb       aynı deney InternVL3.5-2B ile
+  15_qwen4b.ipynb         aynı deney Qwen3-VL-4B-Thinking ile
 tests/                     modelden bağımsız birim testleri (CPU)
 docs/                      sunum, rapor taslağı, literatür, Kaggle rehberi, günlük
 ```

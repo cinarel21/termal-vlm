@@ -26,6 +26,7 @@ def test_random_direction_unit_and_reproducible():
 def test_parse_decision_takes_last():
     assert S.parse_decision("hmm DECISION: NO ... wait\nDECISION: YES") == 1
     assert S.parse_decision("decision : no") == 0
+    assert S.parse_decision("DECISION: **YES**") == 1
     assert S.parse_decision("I am not sure") is None
 
 
@@ -118,3 +119,9 @@ def test_candidate_selection_rule():
     b = [{"denge": 0.8, "yanlis_alarm": 3}]
     c = [{"denge": 0.7, "yanlis_alarm": 0}]
     assert m.sec({"a": a, "b": b, "c": c}) == "b"
+
+
+def test_image_kwargs_without_grid():
+    from tvlm import vlm as V
+    assert set(V.image_kwargs({"pixel_values": 1, "input_ids": 2})) == {"pixel_values"}
+    assert set(V.image_kwargs({"pixel_values": 1, "image_grid_thw": 3})) == {"pixel_values", "image_grid_thw"}

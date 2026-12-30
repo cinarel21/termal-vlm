@@ -124,7 +124,7 @@ def yes_no_logits(r: dict) -> torch.Tensor:
         mm = torch.cat([mm, mm.new_zeros(mm.shape[0], pad)], dim=1) if pad > 0 else mm
         kw["mm_token_type_ids"] = mm[:, : ids.shape[1]]
     lg = model(input_ids=ids, attention_mask=torch.ones_like(ids),
-               pixel_values=inp["pixel_values"], image_grid_thw=inp["image_grid_thw"], **kw)
+               **V.image_kwargs(inp), **kw)
     last = lg.logits[0, -1].float()
     return torch.stack([last[vlm.no_id], last[vlm.yes_id]])  # sınıf 0 = NO, 1 = YES
 

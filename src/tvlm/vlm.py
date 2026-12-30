@@ -41,6 +41,19 @@ PROMPTS = {
 }
 
 
+# InternVL'de düşünme ayrı bir model değil, model kartındaki bu sistem istemiyle açılır.
+INTERNVL_THINK = (
+    "You are an AI assistant that rigorously follows this response protocol:\n\n"
+    "1. First, conduct a detailed analysis of the question. Consider different angles, potential solutions, "
+    "and reason through the problem step-by-step. Enclose this entire thinking process within <think> and "
+    "</think> tags.\n\n"
+    "2. After the thinking section, provide a clear, concise, and direct answer to the user's question. "
+    "Separate the answer from the think section with a newline.\n\n"
+    "Ensure that the thinking process is thorough but remains focused on the query. The final answer should be "
+    "standalone and not reference the thinking section."
+)
+
+
 @dataclass
 class VLM:
     model: torch.nn.Module
@@ -50,6 +63,7 @@ class VLM:
     no_id: int
     thinking_template: bool
     pixels_per_token: int
+    system: str = ""
 
 
 def load_vlm(model_id: str, dtype: torch.dtype = torch.float16, device: str = "cuda",
@@ -81,13 +95,15 @@ def load_vlm(model_id: str, dtype: torch.dtype = torch.float16, device: str = "c
     if yes_id == no_id:
         raise RuntimeError("YES ve NO aynı ilk tokena düşüyor; karar kelimelerini değiştir.")
     ip = processor.image_processor
-    ppt = int(getattr(ip, "patch_size", 14)) * int(getattr(ip, "merge_size", 2))
+    ps, ms = getattr(ip, "patch_size", None), getattr(ip, "merge_size", None)
+    ppt = (ps if isinstance(ps, int) else 14) * (ms if isinstance(ms, int) else 2)
     probe = processor.apply_chat_template(
         [{"role": "user", "content": [{"type": "text", "text": "hi"}]}],
         add_generation_prompt=True, tokenize=False,
     )
     thinking = probe.rstrip().endswith("<think>")
-    return VLM(model, processor, tok, yes_id, no_id, thinking, ppt)
+    return VLM(model, processor, tok, yes_id, no_id, thinking, ppt,
+               INTERNVL_THINK if "internvl" in model_id.lower() else "")
 
 
 def prepare_image(path: str, side: int = IMAGE_SIDE, contrast: str = "none") -> Image.Image:
@@ -116,9 +132,16 @@ def add_vector(layer: torch.nn.Module, v: torch.Tensor):
 
 def build_inputs(vlm: VLM, image: Image.Image, prompt: str) -> dict:
     messages = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt}]}]
+    if vlm.system:
+        messages.insert(0, {"role": "system", "content": [{"type": "text", "text": vlm.system}]})
     text = vlm.processor.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
     inputs = vlm.processor(text=[text], images=[image], return_tensors="pt")
     return {k: v.to(vlm.model.device) for k, v in inputs.items()}
+
+
+def image_kwargs(inputs: dict) -> dict:
+    """Görüntü girdileri; image_grid_thw yalnız Qwen ailesinde var."""
+    return {k: inputs[k] for k in ("pixel_values", "image_grid_thw") if k in inputs}
 
 
 def image_token_positions(vlm: VLM, inputs: dict) -> torch.Tensor:
@@ -180,7 +203,7 @@ def forward(vlm: VLM, inputs: dict, input_ids: torch.Tensor, **kw):
             mm = torch.cat([mm, mm.new_zeros(mm.shape[0], pad)], dim=1)
         kw["mm_token_type_ids"] = mm[:, : input_ids.shape[1]]
     return vlm.model(input_ids=input_ids, attention_mask=torch.ones_like(input_ids),
-                     pixel_values=inputs["pixel_values"], image_grid_thw=inputs["image_grid_thw"], **kw)
+                     **image_kwargs(inputs), **kw)
 
 
 def logit_diff(vlm: VLM, logits_last: torch.Tensor) -> float:

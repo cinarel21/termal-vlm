@@ -73,8 +73,8 @@ def logits(inp: dict, ids: torch.Tensor) -> torch.Tensor:
     mm = inp.get("mm_token_type_ids")
     if mm is not None:
         kw["mm_token_type_ids"] = torch.cat([mm, mm.new_zeros(1, ids.shape[1] - mm.shape[1])], dim=1)
-    return model(input_ids=ids, attention_mask=torch.ones_like(ids), pixel_values=inp["pixel_values"],
-                 image_grid_thw=inp["image_grid_thw"], use_cache=False, **kw).logits[0]
+    return model(input_ids=ids, attention_mask=torch.ones_like(ids), use_cache=False,
+                 **V.image_kwargs(inp), **kw).logits[0]
 
 
 def fit(params: list, lr: float, items: list, loss_of) -> list:

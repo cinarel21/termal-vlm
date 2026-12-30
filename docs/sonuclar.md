@@ -630,3 +630,18 @@ Val, 67 drone'lu ve 62 drone'suz. Veri: `docs/veri/vektor_kontrol/`.
 - **Ölçüt sağlandı:** öğrenilen vektörün ortalaması 19 rastgele yönün hepsinden yüksek (sıra p = 0.05). Etki yöne özgü.
 - **Ters yön hatayı büyütüyor:** bulunan drone 36'dan 7–11'e iniyor.
 - Sınır: en iyi rastgele yön (0.865), öğrenilen üç vektörün en zayıfından (tohum 0, 0.857) biraz yüksek. Üstünlük ortalamada; kıyas vektörün seçildiği val bölmesinde.
+
+## 30 Aralık: Başka görsel dil modellerinde sınama, plan (E, koşudan önce yazıldı)
+
+Soru: termaldeki "yok"a kayma ve düzeltmesi yalnız Qwen3-VL-2B'ye mi özgü? Defterler: `14_internvl.ipynb`, `15_qwen4b.ipynb`.
+
+| Model | Neden | LoRA katmanları | Vektör katmanı |
+|---|---|---|---|
+| InternVL3.5-2B | başka görsel kodlayıcı ve başka eğitim; dil kısmı Qwen3 tabanlı, 28 katman | 8–14 (aynı) | 10 (aynı) |
+| Qwen3-VL-4B-Thinking | aynı ailenin büyüğü, 36 katman | 10–18 (aynı göreli derinlik) | 13 (aynı göreli derinlik) |
+
+- Aynı kareler, aynı soru, aynı eğitim (300 adım, rank 8, lr 1e-4; vektör 300 adım), 3 tohum. Bu modeller için hiçbir ayar seçilmez; val yalnız çalıştığını görmek için kullanılır. InternVL'de düşünme, model kartındaki sistem istemiyle açılır.
+- Test: 178 kırpma, 512 token, modelin kendi yazdığı karar, bir kez. Koşullar: düzenlemesiz, LoRA × 3, vektör × 3.
+- **Aynı hata var mı?** Düzenlemesiz model drone'luların %70'inden azını buluyor ve boş karelerin en az %85'ine doğru "yok" diyorsa "aynı yönde hata var" denir.
+- **Düzeltme taşınıyor mu?** Üç tohumun üçünde de drone'lularda eşli işaret testi p < 0.05 (artış yönünde) ve denge düzenlemesizden yüksek olmalı. LoRA ve vektör ayrı değerlendirilir.
+- Sınır: InternVL'in dil kısmı da Qwen3'ten geldiği için tamamen bağımsız bir aile değildir.
