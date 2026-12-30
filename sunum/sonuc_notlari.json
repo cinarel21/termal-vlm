@@ -1,6 +1,0 @@
-{
- "B_test": "<div class=\"c\" style=\"margin-top:14px\"><p><b>Test’te denge (seed 0 / 1 / 2)</b> · şimdiki LoRA: %89,3 / 90,4 / 90,4 · ağırlık ×3: %85,5 / 91,0 / 90,4</p></div>",
- "B": "→ Validation’da umut verdi, test’te doğrulanmadı: LoRA’yı ilk haliyle bıraktım",
- "C_test": "<div class=\"c\" style=\"margin-top:14px\"><p><b>Test:</b> tek vektör üç seed’de de <b>84/91</b> drone (orijinal 40, LoRA 83–86) · denge %88 (LoRA %89–90)</p></div>",
- "C": "→ LoRA’nın kazancının çoğu 2.048 sayılık tek bir yöne sığıyor (LoRA: 2,2 milyon)"
-}

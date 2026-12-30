@@ -614,3 +614,19 @@ Veri: `docs/veri/yeni_yontemler/` (bütün kararlar, seçim, öğrenilen vektör
 - **Ölçüt:** öğrenilen vektörün ortalama dengesi (0.886) 19 rastgele yönün hepsinden yüksekse etki yöne özgü sayılır (sıra p = 1/20 = 0.05). Biri bile yetişirse iddia edilmez.
 - Ters yön ve yarım güç betimseldir. Beklenti: ters yön bulunan drone sayısını düzenlemesizin (36/67) altına indirir.
 - Sınır: 10. katman vektörü val'de seçildiği için val kıyası öğrenilen vektörün biraz lehinedir.
+
+## 28 Aralık: Tek vektör kontrolünün sonucu (D): ölçüt sağlandı
+
+Val, 67 drone'lu ve 62 drone'suz. Veri: `docs/veri/vektor_kontrol/`.
+
+| Koşul | Drone'lu doğru | Ort. denge | Aralık |
+|---|---|---|---|
+| düzenlemesiz | 36 | 0.736 | |
+| **öğrenilen vektör (3 tohum)** | 63 / 64 / 65 | **0.886** | 0.857–0.904 |
+| yarı gücü | 55 / 56 / 58 | 0.875 | |
+| 19 rastgele yön, aynı uzunluk | 28–50 | 0.756 | 0.685–0.865 |
+| ters yönü | 9 / 7 / 11 | 0.564 | |
+
+- **Ölçüt sağlandı:** öğrenilen vektörün ortalaması 19 rastgele yönün hepsinden yüksek (sıra p = 0.05). Etki yöne özgü.
+- **Ters yön hatayı büyütüyor:** bulunan drone 36'dan 7–11'e iniyor.
+- Sınır: en iyi rastgele yön (0.865), öğrenilen üç vektörün en zayıfından (tohum 0, 0.857) biraz yüksek. Üstünlük ortalamada; kıyas vektörün seçildiği val bölmesinde.

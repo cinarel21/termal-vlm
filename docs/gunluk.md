@@ -67,3 +67,7 @@
 - Üç yeni yöntem tamamlandı. 10. katmana eklenen tek vektör (2.048 sayı) test'te drone'lu doğruyu 40'tan 84/91'e çıkardı (3 tohum); LoRA'ya çok yakın ama ondan iyi değil. Düşünceyle eğitim ve kontrast zayıf kaldı.
 - Sunum yeni sonuçlarla güncellendi.
 - Tek vektörün kontrolü planlandı: 19 rastgele yön, ters yön, yarım güç (`notebooks/13_vektor_kontrol.ipynb`).
+- Vektör kontrolü tamamlandı, ölçüt sağlandı: öğrenilen vektör 0.886, 19 rastgele yönün en iyisi 0.865, ters yön 0.564.
+
+## 2026-12-30
+- İkinci sunum test sonuçları üzerine yeniden hazırlandı; iki sunum depo ana dizinine kondu (`Sunum_1.pdf`, `Sunum_2.pdf`).
