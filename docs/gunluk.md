@@ -72,3 +72,7 @@
 ## 2026-12-30
 - İkinci sunum test sonuçları üzerine yeniden hazırlandı; iki sunum depo ana dizinine kondu (`Sunum_1.pdf`, `Sunum_2.pdf`).
 - Başka görsel dil modellerinde sınama planlandı ve başlatıldı: InternVL3.5-2B ve Qwen3-VL-4B-Thinking.
+
+## 2026-12-31
+- Başka modellerde sınama tamamlandı, iki ölçüt de sağlandı. Bulunan drone: Qwen3-VL-4B 20 → LoRA 48/77/81, vektör 71/63/60; InternVL3.5-2B 36 → LoRA 56/47/65, vektör 55/59/55 (91'de).
+- İkinci sunuma bu sonuçlar eklendi.

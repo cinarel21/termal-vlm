@@ -645,3 +645,27 @@ Soru: termaldeki "yok"a kayma ve düzeltmesi yalnız Qwen3-VL-2B'ye mi özgü? D
 - **Aynı hata var mı?** Düzenlemesiz model drone'luların %70'inden azını buluyor ve boş karelerin en az %85'ine doğru "yok" diyorsa "aynı yönde hata var" denir.
 - **Düzeltme taşınıyor mu?** Üç tohumun üçünde de drone'lularda eşli işaret testi p < 0.05 (artış yönünde) ve denge düzenlemesizden yüksek olmalı. LoRA ve vektör ayrı değerlendirilir.
 - Sınır: InternVL'in dil kısmı da Qwen3'ten geldiği için tamamen bağımsız bir aile değildir.
+
+## 31 Aralık: Başka görsel dil modellerinin sonucu (E): iki ölçüt de sağlandı
+
+Veri: `docs/veri/diger_modeller/` (kararlar, özet, düşünce metinleri, öğrenilen vektörler). Özet: `scripts/22_diger_modeller.py`.
+
+**Test, 178 kırpma, 512 token, modelin kendi yazdığı karar (tohum 0 / 1 / 2):**
+
+| | Drone'lu (91) | Drone'suz (87) | Denge | Drone'lu düzelen / bozulan | Çekim iyi / kötü |
+|---|---|---|---|---|---|
+| Qwen3-VL-4B, düzenlemesiz | 20 | 86 | 0.604 | | |
+| Qwen3-VL-4B, LoRA 10–18 | 48 / 77 / 81 | 86 / 85 / 84 | 0.758 / 0.912 / 0.928 | 28/0, 57/0, 61/0 | 9/0, 10/0, 10/0 |
+| Qwen3-VL-4B, vektör 13 | 71 / 63 / 60 | 83 / 85 / 84 | 0.867 / 0.835 / 0.812 | 51/0, 43/0, 40/0 | 10/0, 10/0, 10/0 |
+| InternVL3.5-2B, düzenlemesiz | 36 | 79 | 0.652 | | |
+| InternVL3.5-2B, LoRA 8–14 | 56 / 47 / 65 | 82 / 85 / 82 | 0.779 / 0.747 / 0.828 | 23/3, 14/3, 31/2 | 8/0, 6/0, 8/0 |
+| InternVL3.5-2B, vektör 10 | 55 / 59 / 55 | 78 / 80 / 78 | 0.750 / 0.784 / 0.750 | 24/5, 25/2, 26/7 | 8/0, 8/0, 7/1 |
+
+- **Aynı yönde hata var:** iki model de drone'luların %70'inden azını buluyor (%22 ve %40), boş karelerin en az %85'ine doğru "yok" diyor (%99 ve %91).
+- **Düzeltme taşınıyor:** LoRA ve vektörde üç tohumun üçünde de p < 0.05 (en zayıfı InternVL LoRA tohum 1, p = 0.013) ve denge daha yüksek.
+- **Büyüklük değişiyor:** 4B'de etki güçlü ama tohumlar arası fark büyük (48–81). InternVL'de kazanç daha küçük ve birkaç drone'lu kırpma bozuluyor. InternVL vektör tohum 2, çekim düzeyinde tek başına anlamlı değil (p = 0.07).
+- **Büyük model kendiliğinden daha iyi değil:** 4B düzenlemesiz halde 2B'den az drone buluyor (20'ye karşı 40).
+- **Boş karelerde** anlamlı bir kötüleşme yok; 2B'deki bedel bu iki modelde görülmedi.
+- **Karar yazılmayan** kırpmaların hepsinde 512 token sınırına ulaşıldı (InternVL'de 9–23). Daha uzun bütçe sınanmadı.
+- **Düşünmeden** (betimsel, eşik 0): 4B 0.654 → LoRA 0.841 / 0.961 / 0.967; InternVL 0.676 → LoRA 0.885 / 0.879 / 0.934. Düşünmek burada da kazanç getirmiyor.
+- Sınır: üç modelin dil kısmı da Qwen3 tabanlı; aynı veri seti ve aynı 10 çekim. Katman taraması ve rastgele vektör kontrolü bu modellerde yapılmadı.

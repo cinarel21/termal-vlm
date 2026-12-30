@@ -146,6 +146,11 @@ for r in cs("lora_tam_test/kararlar.csv"):
     if r["label"] == "1" and r["kosul"] in ("base", "lora_8_14_s0", "lora_8_14_s1", "lora_8_14_s2"):
         cek["_".join(r["crop_id"].split("_")[1:3])][r["kosul"][:4]].append(r["karar"] == "1")
 
+dm = {(r["model"], r["kosul"]): r for r in cs("diger_modeller/ozet.csv")}
+DM = lambda m, y: [dm[m, f"{y}_s{s}"] for s in S3]
+ara = lambda rs, k: f"{min(int(r[k]) for r in rs)}–{max(int(r[k]) for r in rs)}"
+dara = lambda rs: f"{vir(min(float(r['denge']) for r in rs))}–{vir(max(float(r['denge']) for r in rs))}"
+
 # ------------------------------------------------------------------ slaytlar
 sl("", "", f"""<div style="display:grid;grid-template-columns:1fr 400px;gap:70px;padding-top:80px"><div>
 <p style="font-weight:600;color:{MAVI}">İkinci sunum: deney sonuçları</p><h1 style="font-size:46px;margin-top:18px">Termal Görüntülerde Görsel Dil Modellerinin Düşünme Sürecinin Mekanistik Analizi ve İyileştirilmesi: Drone Tespiti Uygulaması</h1>
@@ -160,19 +165,21 @@ sl("Özet", "Küçük ve doğru yere yapılan bir müdahale, düşünen modelin 
            ("83 → 75–76", "87 boş karede doğru “yok”: müdahalenin bedeli", TUR))) + """</div>
 <ul style="margin-top:34px"><li><b>Bilgi modele giriyor:</b> modelin kendi görsel kodlayıcısı aynı kareleri 0,96 doğrulukla ayırıyor.</li>
 <li><b>Aktarım yeri:</b> görsel bilgi 10–16. katmanlar arasında metne geçiyor; geç katmanlara müdahale zayıf kalıyor.</li>
-<li><b>Hatanın yapısı:</b> 10. katmana eklenen tek bir vektör (2.048 sayı) 84/91 drone buluyor. Aynı uzunlukta 19 rastgele vektörün hiçbiri ona yetişmiyor.</li></ul>""")
+<li><b>Hatanın yapısı:</b> 10. katmana eklenen tek bir vektör (2.048 sayı) 84/91 drone buluyor. Aynı uzunlukta 19 rastgele vektörün hiçbiri ortalamasına yetişmiyor.</li>
+<li><b>Başka modeller:</b> aynı hata ve aynı düzeltme InternVL3.5-2B ve Qwen3-VL-4B’de de görülüyor.</li></ul>""")
 
-sl("Araştırma soruları", "Beş soru, beş ölçüm", tab(["Soru", "Yöntem", "Bulgu"], [
+sl("Araştırma soruları", "Altı soru, altı ölçüm", tab(["Soru", "Yöntem", "Bulgu"], [
     ["Düşünmek termalde işe yarıyor mu?", "0–512 token düşünme bütçesi, termal ve renkli", "Az: termalde %3 → %29, renklide %32 → %81"],
     ["Hata görmede mi, sonrasında mı?", "Yalnız görsel modellerle kıyas", "Büyük ölçüde sonrasında: göz 0,96, yazılan cevap 0,70"],
     ["Görsel bilgi nerede aktarılıyor?", "Activation patching", "10–16. katmanlar"],
     ["Eğitmeden düzeltilebilir mi?", "Yönlendirme, dikkat artırma, erken durdurma", "Doğrulanmadı"],
-    ["Küçük bir eğitimle düzeltilebilir mi?", "Hedefli LoRA ve tek öğrenilmiş vektör", "Evet: 83–86 ve 84 drone (91’de)"]], (4,), 3),
+    ["Küçük bir eğitimle düzeltilebilir mi?", "Hedefli LoRA ve tek öğrenilmiş vektör", "Evet: 83–86 ve 84 drone (91’de)"],
+    ["Yalnız bu modele mi özgü?", "Aynı deney, iki başka görsel dil modeli", "Hayır: iki modelde de aynı hata, aynı düzeltme"]], (4, 5), 3),
    "Birinci sunumda bu soruların ön sonuçları vardı. Burada tam test, üç eğitim tekrarı ve kontroller var.")
 
 sl("Yöntem", "Ayarlar validation’da seçildi, planlar koşudan önce yazıldı", iki(tab(["Bölme", "Video", "Drone’lu kare", "Boş kare", "Kullanım"], [
     ["Eğitim", "160", "320", "289", "LoRA ve vektör eğitimi"], ["Validation", "67", "67", "62", "ayar seçimi, kontroller"], ["Test", "91", "91", "87", "son ölçüm"]]) +
-    '<h2 style="margin-top:36px">Model ve görev</h2><p>Qwen3-VL-2B-Thinking, 28 katman. Model termal kırpmaya bakıyor, 512 tokene kadar düşünüyor ve “drone var / yok” kararını kendisi yazıyor. Yazılmayan karar yanlış sayılıyor.</p>',
+    '<h2 style="margin-top:36px">Model ve görev</h2><p>Ana model Qwen3-VL-2B-Thinking, 28 katman. Model termal kırpmaya bakıyor, 512 tokene kadar düşünüyor ve “drone var / yok” kararını kendisi yazıyor. Yazılmayan karar yanlış sayılıyor.</p>',
     '<h2>Ölçüler</h2><ul><li>Bulunan drone, boş karede doğru “yok”</li><li>Denge doğruluğu: ikisinin ortalaması, 0,5 şans düzeyi</li></ul><h2>İstatistik</h2><ul><li>Aynı karelerde eşli işaret testi</li><li>10 ayrı çekim düzeyinde ikinci kontrol</li><li>Üç eğitim tekrarı (seed 0, 1, 2)</li></ul>', "1fr 420px"),
    "Ana testlerin seçim kuralları ve başarı ölçütleri, sonuçlardan önce tarihli olarak GitHub’a kondu.")
 
@@ -258,27 +265,50 @@ sl("Sonuç 6: kontrol", "Etki yöne özgü: aynı uzunlukta 19 rastgele vektör 
    f'<p>Önceden konan ölçüt: öğrenilen vektörün ortalaması 19 rastgele vektörün hepsini geçmeli. Geçti (sıra p = 0,05).</p><p>Ters yön eklenince bulunan drone {bv[0]}’dan {min(q[0] for q in tr)}–{max(q[0] for q in tr)}’e düşüyor (67’de).</p><p class="kc">En iyi rastgele vektör {vir(max(map(den, rast)))}; öğrenilen üç vektörden en zayıfının ({vir(min(map(den, vv)))}) biraz üstünde. Kıyas vektörün seçildiği validation’da yapıldı.</p>'),
    "Aynı yön ileri itilince drone bulunuyor, geri itilince kayboluyor.")
 
+Q2 = {"b": (40, 83, "0,697"), "lora": (A("pos_dogru", lo), A("neg_dogru", lo), f"{vir(min(dg(lo)))}–{vir(max(dg(lo)))}"), "vek": ("84", "72–73", f"{vir(min(map(den, vt)))}–{vir(max(map(den, vt)))}")}
+sat, nk = [], []
+nk += [("Qwen3-VL-2B, orijinal", [40], TUR, "40"), ("LoRA", [int(r["pos_dogru"]) for r in lo], MAVI, Q2["lora"][0]), ("tek vektör", [84, 84, 84], MAVI, "84")]
+for m, ad in (("qwen4b", "Qwen3-VL-4B"), ("internvl", "InternVL3.5-2B")):
+    nk += [(f"{ad}, orijinal", [int(dm[m, "base"]["pos_dogru"])], TUR, dm[m, "base"]["pos_dogru"])]
+    nk += [(a, [int(r["pos_dogru"]) for r in DM(m, y)], MAVI, ara(DM(m, y), "pos_dogru")) for a, y in (("LoRA", "lora"), ("tek vektör", "vek"))]
+sl("Sonuç 7: başka görsel dil modelleri", "Hata da düzeltme de tek modele özgü değil", iki(nokta(nk, 820, 0, 91, (0, 20, 40, 60, 80), "bulunan drone, test (91’de); her nokta bir eğitim", 250, 47),
+   '<p>Aynı test kareleri, aynı soru, aynı eğitim. Yeni modeller için hiçbir ayar seçilmedi.</p><p><b>Qwen3-VL-4B:</b> aynı ailenin iki kat büyüğü. Tek başına daha iyi değil, 20 drone buluyor.</p><p><b>InternVL3.5-2B:</b> görsel kodlayıcısı ve eğitimi farklı. Kazanç var ama daha küçük.</p><p class="kc">InternVL’in dil kısmı da Qwen3’ten geliyor; tamamen bağımsız bir model değil.</p>'),
+   "Üç model de termalde “yok”a kayıyor, küçük ek hepsinde daha çok drone buldurtuyor.")
+
+for m, ad in (("qwen4b", "Qwen3-VL-4B"), ("internvl", "InternVL3.5-2B")):
+    o = dm[m, "base"]
+    sat.append([f"{ad}, orijinal", o["pos_dogru"], o["neg_dogru"], vir(float(o["denge"])), "", "", o["pos_karar_yok"]])
+    for a, y in (("LoRA", "lora"), ("tek vektör", "vek")):
+        q = DM(m, y)
+        sat.append([f"{ad}, {a}", " / ".join(r["pos_dogru"] for r in q), " / ".join(r["neg_dogru"] for r in q), dara(q),
+                    " · ".join(f'{r["pos_duzelen"]}/{r["pos_bozulan"]}' for r in q), " · ".join(f'{r["pos_cekim_iyi"]}/{r["pos_cekim_kotu"]}' for r in q), " / ".join(r["pos_karar_yok"] for r in q)])
+sl("Sonuç 7: ayrıntı", "Önceden yazılan iki ölçüt iki modelde de sağlandı", tab(
+    ["178 test karesi, üç seed", "Drone (91)", "Boş (87)", "Denge", "Düzelen/bozulan", "Çekim: iyi/kötü", "Karar yok (drone)"], sat, (1, 2, 4, 5)) +
+   '<ul style="margin-top:22px"><li style="font-size:20px"><b>Aynı hata var mı?</b> Drone’ların %70’inden azı bulunmalı, boş karelerin en az %85’i doğru olmalı: ikisinde de öyle.</li><li style="font-size:20px"><b>Düzeltme taşınıyor mu?</b> Üç seed’in üçünde de drone’lu karelerde p &lt; 0,05 ve denge daha yüksek olmalı: LoRA ve vektörde de öyle (en zayıfı p = 0,013).</li></ul><p class="kc" style="margin-top:12px">Seed’ler arası fark 2B’dekinden büyük. Karar yazılmayan karelerin hepsinde model 512 token sınırına takıldı. Düşünmeden sorulunca LoRA’lı modellerin dengesi daha yüksek: 4B’de 0,841–0,967, InternVL’de 0,879–0,934.</p>',
+   "Bu iki modelde boş karelerde anlamlı bir kayıp görülmedi. InternVL’de kazanç sınırlı kalıyor.")
+
 sl("Örnek", "Aynı test karesinde gerekçe de değişiyor", """<div class="iki" style="grid-template-columns:1fr 1fr"><div><h2>Orijinal model: “yok”</h2><q>“…a faint, blurry white shape in the center. A drone… would typically have a distinct shape… The shape doesn't match what a drone would look like.”</q></div>
 <div><h2>LoRA 8–14: “var”</h2><q>“…a small, compact object that can be seen as a bright spot against a dark background… which matches what a drone might look like…”</q></div></div>
 <p style="margin-top:44px">İki model de aynı lekeyi tarif ediyor. Orijinal model bulanıklığı drone’a karşı kanıt sayıyor; LoRA’lı model küçük ve parlak olmasını drone’a uygun buluyor.</p><p class="kc" style="margin-top:14px">Eğitimde yalnız son karara bakıldı, düşünce metni öğretilmedi. Bu tek bir örnektir.</p>""",
    "Müdahale yalnız son kelimeyi değil, ona giden düşünceyi de değiştiriyor.")
 
-sl("Bütün yöntemler", "Test sonuçlarının tamamı", tab(["178 test karesi", "Bulunan drone (91)", "Boş karede “yok” (87)", "Denge"], [
+sl("Bütün yöntemler", "Ana model Qwen3-VL-2B: test sonuçlarının özeti", tab(["178 test karesi", "Bulunan drone (91)", "Boş karede “yok” (87)", "Denge"], [
     ["Orijinal model, düşünerek", 40, 83, "0,697"], ["LoRA 17–23, düşünerek", A("pos_dogru", ge), A("neg_dogru", ge), f"{vir(min(dg(ge)))}–{vir(max(dg(ge)))}"],
     ["Yalnız eşik ayarı, düşünerek", 67, 78, "0,816"], ["Tek vektör, düşünerek", 84, f"{min(q[2] for q in vt)}–{max(q[2] for q in vt)}", f"{vir(min(map(den, vt)))}–{vir(max(map(den, vt)))}"],
     ["LoRA 8–14, düşünerek", A("pos_dogru", lo), A("neg_dogru", lo), f"{vir(min(dg(lo)))}–{vir(max(dg(lo)))}"], ["Yalnız eşik ayarı, düşünmeden", 80, 82, "0,911"],
     ["LoRA 8–14, düşünmeden", "79–82", "84–87", "0,928–0,934"], ["Qwen’in görsel kodlayıcısı + sınıflandırıcı", 87, 84, "0,961"]], (4,)),
    "Bu basit soruda düşünmek kazanç getirmiyor. LoRA’nın katkısı, düşünen modelin kararını onarmak.")
 
-sl("Tartışma", "Sınırlar ve sıradaki adımlar", iki("""<h2>Sınırlar</h2><ul><li>Tek veri seti, tek model; test 91 video ama yalnız 10 çekim.</li><li>Görev kırpılmış karede “var / yok” sorusu; tam karede arama değil.</li><li>Test kareleri LoRA için daha önce küçük ölçekte de ölçüldü.</li><li>Yalnız drone bulmak için küçük bir görsel model daha ucuz ve daha doğru. Buradaki amaç, düşünen modelin neden yanıldığını anlamak.</li></ul>
+sl("Tartışma", "Sınırlar ve sıradaki adımlar", iki("""<h2>Sınırlar</h2><ul><li>Tek veri seti; test 91 video ama yalnız 10 çekim.</li><li>Üç modelin dil kısmı da Qwen3 tabanlı. Mekanizma ölçümleri yalnız 2B’de yapıldı.</li><li>Görev kırpılmış karede “var / yok” sorusu; tam karede arama değil.</li><li>Test kareleri LoRA için daha önce küçük ölçekte de ölçüldü.</li><li>Yalnız drone bulmak için küçük bir görsel model daha ucuz ve daha doğru. Buradaki amaç, düşünen modelin neden yanıldığını anlamak.</li></ul>
 <h2 style="margin-top:26px">Birinci sunuma göre düzeltilenler</h2><ul><li>Hedef 17–23 değil, daha erken katmanlar.</li><li>Görüntüden kopma renklide de var; hatayı tek başına açıklamıyor.</li></ul>""",
-   "<h2>Sıradaki adımlar</h2><ul><li>Başka bir termal veri setinde, yeniden eğitmeden sınama</li><li>Kuş ve uçak gibi drone’a benzeyen nesneler</li><li>Düşünmenin gerekli olduğu daha zor sorular</li><li>Daha büyük model</li></ul>", "1fr 440px"))
+   "<h2>Sıradaki adımlar</h2><ul><li>Başka bir termal veri setinde, yeniden eğitmeden sınama</li><li>Kuş ve uçak gibi drone’a benzeyen nesneler</li><li>Düşünmenin gerekli olduğu daha zor sorular</li><li>Dil kısmı Qwen’den gelmeyen bir model</li></ul>", "1fr 440px"))
 
 sl("Sonuç", "Göz görüyor, cevap kaybediyor, küçük bir ek geri kazandırıyor", f"""<ol style="padding-left:28px;max-width:1160px"><li style="font-size:26px;margin-bottom:20px">Termal görüntüde drone bilgisi modele giriyor (görsel kodlayıcı 0,96) ama düşünerek yazılan cevaba tam taşınmıyor (0,70).</li>
-<li style="font-size:26px;margin-bottom:20px">Görsel bilgi 10–16. katmanlarda aktarılıyor. Bu bölgeye konan LoRA, bulunan drone sayısını 40’tan 83–86’ya çıkarıyor.</li><li style="font-size:26px;margin-bottom:20px">Kazancın büyük kısmı tek bir yöne sığıyor: 2.048 sayılık vektör 84 drone buluyor, rastgele vektörler ona yetişmiyor.</li>
-<li style="font-size:26px">Bedeli boş karelerde 7–8 fazladan hata. Bunu azaltma denemesi test’te doğrulanmadı.</li></ol><p class="kc" style="margin-top:44px">Bütün kararlar, betikler ve önceden yazılan planlar: github.com/cinarel21/termal-vlm</p>""")
+<li style="font-size:26px;margin-bottom:20px">Görsel bilgi 10–16. katmanlarda aktarılıyor. Bu bölgeye konan LoRA, bulunan drone sayısını 40’tan 83–86’ya çıkarıyor.</li><li style="font-size:26px;margin-bottom:20px">Kazancın büyük kısmı tek bir yöne sığıyor: 2.048 sayılık vektör 84 drone buluyor, rastgele vektörler ortalamasına yetişmiyor.</li>
+<li style="font-size:26px;margin-bottom:20px">Aynı hata ve düzeltme Qwen3-VL-4B ve InternVL3.5-2B’de de görülüyor; InternVL’de kazanç daha küçük.</li>
+<li style="font-size:26px">Ana modelde bedel, boş karelerde 7–8 fazladan hata. Bunu azaltma denemesi test’te doğrulanmadı.</li></ol><p class="kc" style="margin-top:44px">Bütün kararlar, betikler ve önceden yazılan planlar: github.com/cinarel21/termal-vlm</p>""")
 
-KAY = "Bai vd. (2025). Qwen3-VL Technical Report. arXiv:2511.21631|Jiang vd. (2021). Anti-UAV: A Large Multi-Modal Benchmark for UAV Tracking. arXiv:2101.08466|Hu vd. (2022). LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022. arXiv:2106.09685|Neo vd. (2025). Towards Interpreting Visual Information Processing in Vision-Language Models. ICLR 2025. arXiv:2410.07149|Liu vd. (2025). More Thinking, Less Seeing? NeurIPS 2025. arXiv:2505.21523|Shrivastava vd. (2026). ThermEval. KDD 2026. doi:10.1145/3770855.3817469|Zelikman vd. (2022). STaR: Bootstrapping Reasoning With Reasoning. NeurIPS 2022. arXiv:2203.14465|Radford vd. (2021). CLIP. ICML 2021. arXiv:2103.00020|Oquab vd. (2023). DINOv2. arXiv:2304.07193|He vd. (2016). Deep Residual Learning for Image Recognition. CVPR 2016. arXiv:1512.03385|Martin, Peng ve Mahoney (2021). WeightWatcher. Nature Communications. arXiv:2002.06716"
+KAY = "Bai vd. (2025). Qwen3-VL Technical Report. arXiv:2511.21631|Wang vd. (2025). InternVL3.5: Advancing Open-Source Multimodal Models in Versatility, Reasoning, and Efficiency. arXiv:2508.18265|Jiang vd. (2021). Anti-UAV: A Large Multi-Modal Benchmark for UAV Tracking. arXiv:2101.08466|Hu vd. (2022). LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022. arXiv:2106.09685|Neo vd. (2025). Towards Interpreting Visual Information Processing in Vision-Language Models. ICLR 2025. arXiv:2410.07149|Liu vd. (2025). More Thinking, Less Seeing? NeurIPS 2025. arXiv:2505.21523|Shrivastava vd. (2026). ThermEval. KDD 2026. doi:10.1145/3770855.3817469|Zelikman vd. (2022). STaR: Bootstrapping Reasoning With Reasoning. NeurIPS 2022. arXiv:2203.14465|Radford vd. (2021). CLIP. ICML 2021. arXiv:2103.00020|Oquab vd. (2023). DINOv2. arXiv:2304.07193|He vd. (2016). Deep Residual Learning for Image Recognition. CVPR 2016. arXiv:1512.03385|Martin, Peng ve Mahoney (2021). WeightWatcher. Nature Communications. arXiv:2002.06716"
 sl("Kaynaklar", "Kaynakça", '<ol style="padding-left:28px">' + "".join(f'<li style="font-size:19px;margin-bottom:6px">{k}</li>' for k in KAY.split("|")) + "</ol>")
 
 h = f'<!doctype html><html lang="tr"><meta charset="utf-8"><title>Termal VLM: ikinci sunum</title><style>{CSS}</style><body>'
