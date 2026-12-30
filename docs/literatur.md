@@ -20,7 +20,7 @@ Taramada **termal görüntülerde VLM'lerin mekanistik yorumlamasını yapan bir
 
 1. **Towards Interpreting Visual Information Processing in Vision-Language Models** — ICLR 2025. [arXiv 2410.07149](https://arxiv.org/pdf/2410.07149) · [kod](https://github.com/clemneo/llava-interp)
    LLaVA-1.5'te logit lens: görüntü-token temsilleri katmanlar boyunca kelime dağarcığıyla hizalanıyor; nesne bilgisi nesnenin bulunduğu görüntü tokenlarında yerel. Bulgular Qwen2-VL-2B'de de denenmiş. **Yöntemimizin temel referansı.**
-2. **Where Reliability Lives in Vision-Language Models: A Mechanistic Study of Attention, Hidden States, and Causal Circuits** — ICML 2026. [arXiv 2605.08200](https://arxiv.org/html/2605.08200v1)
+2. **Where Reliability Lives in Vision-Language Models: A Mechanistic Study of Attention, Hidden States, and Causal Circuits** — ICLR 2026 Workshop on Multimodal Reasoning (arXiv kaydından). [arXiv 2605.08200](https://arxiv.org/html/2605.08200v1)
    Logit lens + L1 probe + nöron ablasyonu. Dikkat haritasının keskinliği doğrulukla ilişkili değil; gizli durum probe'u POPE'de AUROC > 0.95. LLaVA'da "erken kilitlenme" gözlenmiş. **AS1 ve AS4 için doğrudan referans.**
 3. **Arbitration Failure, Not Perceptual Blindness: How VLMs Resolve Visual-Linguistic Conflicts** — [arXiv 2604.09364](https://arxiv.org/pdf/2604.09364)
    Yalnızca son token yamalandığında çıktıların %90-98'i değişmiyor; tüm konumlar yamalanınca %60-84'ü değişiyor. Qwen2-VL'de görsel bilginin bir kısmı metin tokenlarına taşınıyor. **AS3'te yalnızca son tokenı değil görüntü tokenlarını yamalamamızın gerekçesi.**
@@ -125,4 +125,3 @@ Notlar:
 - "More Thinking, Less Seeing?" makalesinin arXiv'deki ilk yazarı Chengzhi Liu (Liu vd.).
 - Qwen3-VL-2B-Thinking config.json: dil modeli 28 layer, vision encoder 24 layer, DeepStack görsel özellikleri vision layer 5, 11, 17'den alıyor. Sunumdaki bütün layer numaraları dil modelinin layer'ları.
 - WeightWatcher'da **yüksek** α (> 6) zayıf eğitilmiş demek; 17–23 bu yüzden işaretlendi.
-

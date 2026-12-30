@@ -6,6 +6,7 @@ Görsel dil modelleri (VLM) bir görüntüye bakıp adım adım düşünerek kar
 
 - **Birinci sunum:** [Sunum_1.pdf](Sunum_1.pdf) (problem, literatür, ilk bulgular)
 - **İkinci sunum:** [Sunum_2.pdf](Sunum_2.pdf) (test sonuçları ve kontroller)
+- **Makale:** [Makale.pdf](Makale.pdf) (tablolar ve şekiller ham veriden üretilir: `makale/makale.py`)
 - Çalışma raporu (taslak): [docs/rapor_taslak.md](docs/rapor_taslak.md)
 - Literatür taraması: [docs/literatur.md](docs/literatur.md)
 - Çalışma günlüğü: [docs/gunluk.md](docs/gunluk.md)
